@@ -15,6 +15,7 @@ export default defineConfig({
   server: {
     port: PORT,
     host: '0.0.0.0',
+    allowedHosts: ['barincairo.local', '.barincairo.local', 'localhost', '127.0.0.1'],
     proxy: {
       '/api': {
         target: process.env.VITE_API_URL || 'http://127.0.0.1:8000',
@@ -25,6 +26,7 @@ export default defineConfig({
   preview: {
     port: PORT,
     host: '0.0.0.0',
+    allowedHosts: ['barincairo.local', '.barincairo.local', 'localhost', '127.0.0.1'],
     proxy: {
       '/api': {
         target: process.env.VITE_API_URL || 'http://127.0.0.1:8000',
