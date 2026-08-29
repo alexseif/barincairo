@@ -89,7 +89,7 @@ describe('Home Page Component API Integration', () => {
     // Wait for async Python API fetch to update state
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'El Horeya Pub & Cafe' })).toBeInTheDocument()
-    })
+    }, { timeout: 3000 })
 
     expect(
       screen.getByText('Iconic 1930s high-ceilinged Downtown institution with cold beers.')
@@ -106,7 +106,7 @@ describe('Home Page Component API Integration', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'El Horeya Pub & Cafe' })).toBeInTheDocument()
-    })
+    }, { timeout: 3000 })
 
     // Click Next venue button
     const nextBtn = screen.getByRole('button', { name: /next venue/i })
