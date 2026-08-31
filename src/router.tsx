@@ -5,6 +5,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { queryClient } from '@/lib/queryClient'
 import HomePage from '@/src/pages/HomePage'
 import VenueDetailPage from '@/src/pages/VenueDetailPage'
+import VenuesListPage from '@/src/pages/VenuesListPage'
 import { z } from 'zod'
 import '@/src/styles/globals.css'
 
@@ -34,13 +35,19 @@ export const indexRoute = createRoute({
   component: HomePage,
 })
 
+export const venuesListRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/venues',
+  component: VenuesListPage,
+})
+
 export const venueDetailRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/venue/$slug',
   component: VenueDetailPage,
 })
 
-const routeTree = rootRoute.addChildren([indexRoute, venueDetailRoute])
+const routeTree = rootRoute.addChildren([indexRoute, venuesListRoute, venueDetailRoute])
 
 export const router = createRouter({ routeTree })
 
