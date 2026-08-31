@@ -3,10 +3,10 @@ import { createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/re
 import { QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { queryClient } from '@/lib/queryClient'
-import Home from '@/app/page'
-import VenueDetailPage from '@/app/venue/page'
+import HomePage from '@/src/pages/HomePage'
+import VenueDetailPage from '@/src/pages/VenueDetailPage'
 import { z } from 'zod'
-import '@/app/globals.css'
+import '@/src/styles/globals.css'
 
 export const venueSearchSchema = z.object({
   vibe: z.string().optional().catch('all'),
@@ -31,7 +31,7 @@ export const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
   validateSearch: (search: Record<string, unknown>) => venueSearchSchema.parse(search),
-  component: Home,
+  component: HomePage,
 })
 
 export const venueDetailRoute = createRoute({

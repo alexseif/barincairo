@@ -50,7 +50,7 @@ const PRICE_FILTERS = [
   { slug: "$$$", name: "$$$ Upscale" },
 ];
 
-export default function Home() {
+export default function HomePage() {
   const [selectedFeature, setSelectedFeature] = useState<GeoJSONFeature | null>(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
 

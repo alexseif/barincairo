@@ -1,9 +1,13 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Bar in Cairo - Agent Guidelines
 
-# This is NOT the Next.js you know
+## Architecture Overview
+- **Frontend**: Vite 6 + React 19 SPA, TanStack Router (file-based/declared routing in `src/router.tsx`), TanStack Query, MapLibre GL JS vector cartography, Tailwind CSS v4.
+- **Backend**: FastAPI (Python 3.10+), SQLAlchemy 2.0 async + GeoAlchemy2, PostGIS (SRID 4326), SQLAdmin.
+- **Visual Design**: Khedivial aesthetic matrix (`#ede7d8`, `#24332d`, `#ad793b`, `#b9ae96`), 44px min touch targets.
+- **Storytelling**: English-only cultural narratives preserving authentic Cairo terminology (*Ahwa*, *Baladi Bar*, *Khedivial*).
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-<!-- END:nextjs-agent-rules -->
+## Project Structure
+- `src/`: Client application code (`src/pages/`, `src/styles/`, `src/router.tsx`, `src/main.tsx`).
+- `components/`: Reusable UI (`components/ui/`) and MapLibre cartography (`components/map/`).
+- `lib/`: Utilities, API clients, TanStack Query hooks.
+- `backend/`: FastAPI backend application, PostGIS models, SQLAdmin views, scrapers.

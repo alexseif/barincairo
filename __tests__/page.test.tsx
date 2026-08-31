@@ -1,7 +1,7 @@
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import Home from '@/app/page'
+import HomePage from '@/src/pages/HomePage'
 import * as api from '@/lib/api'
 
 // Mock MapLibre component to avoid WebGL context requirements in jsdom
@@ -84,7 +84,7 @@ describe('Home Page Component API Integration', () => {
   it('renders venue name, description, address, and category from backend Python API schema', async () => {
     vi.spyOn(api, 'fetchVenuesGeoJSON').mockResolvedValue(mockBackendVenuesResponse)
 
-    renderWithQueryClient(<Home />)
+    renderWithQueryClient(<HomePage />)
 
     // Wait for async Python API fetch to update state
     await waitFor(() => {
@@ -102,7 +102,7 @@ describe('Home Page Component API Integration', () => {
   it('cycles through 3-venue carousel correctly when next/prev buttons are clicked', async () => {
     vi.spyOn(api, 'fetchVenuesGeoJSON').mockResolvedValue(mockBackendVenuesResponse)
 
-    renderWithQueryClient(<Home />)
+    renderWithQueryClient(<HomePage />)
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'El Horeya Pub & Cafe' })).toBeInTheDocument()
@@ -131,7 +131,7 @@ describe('Home Page Component API Integration', () => {
       features: [],
     })
 
-    renderWithQueryClient(<Home />)
+    renderWithQueryClient(<HomePage />)
 
     await waitFor(() => {
       expect(
@@ -140,4 +140,3 @@ describe('Home Page Component API Integration', () => {
     })
   })
 })
-

@@ -1,7 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import VenueDetailPage from '@/app/venue/page'
+import VenueDetailPage from '@/src/pages/VenueDetailPage'
 import * as api from '@/lib/api'
 
 vi.mock('@/components/map/MapLibreMap', () => ({
