@@ -1,9 +1,10 @@
 import logging
-from typing import Any
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field
 
+from app.core.users import current_active_superuser
+from app.models.user import User
 from scripts.extract_gmaps_venues import extract_and_stage_venues
 
 logger = logging.getLogger(__name__)
@@ -25,7 +26,10 @@ class ScrapeResponse(BaseModel):
 
 
 @router.post("/admin/scrape", response_model=ScrapeResponse, status_code=status.HTTP_200_OK)
-async def trigger_admin_scrape(request_body: ScrapeRequest) -> ScrapeResponse:
+async def trigger_admin_scrape(
+    request_body: ScrapeRequest,
+    _admin_user: User = Depends(current_active_superuser),  # noqa: B008
+) -> ScrapeResponse:
     """Phase 1 Admin Trigger: Scrape and stage lightweight venues for a specified location/district."""
     try:
         records = await extract_and_stage_venues(location=request_body.location, qty=request_body.qty)
@@ -35,11 +39,14 @@ async def trigger_admin_scrape(request_body: ScrapeRequest) -> ScrapeResponse:
             location=request_body.location,
             requested_qty=request_body.qty,
             staged_count=staged_count,
-            message=f"Successfully extracted and staged {staged_count} venue(s) into venue_staging for location '{request_body.location}'.",
+            message=(
+                f"Successfully extracted and staged {staged_count} venue(s) "
+                f"into venue_staging for location '{request_body.location}'."
+            ),
         )
     except Exception as e:
-        logger.error(f"Phase 1 Admin Scrape failed: {e}", exc_info=True)
+        logger.exception("Phase 1 Admin Scrape failed")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to execute Phase 1 extraction: {str(e)}",
-        )
+            detail=f"Failed to execute Phase 1 extraction: {e!s}",
+        ) from e

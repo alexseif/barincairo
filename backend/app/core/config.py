@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = ""
     SECRET_KEY: str = "change_me_in_env"
     DEBUG: bool = False
+    RATE_LIMIT_CAPACITY: int = 120
+    RATE_LIMIT_REFILL_RATE: float = 2.0
     CORS_ORIGINS: list[str] = [
         "https://barincairo.com",
         "http://localhost:3000",
