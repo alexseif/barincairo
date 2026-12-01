@@ -1,10 +1,17 @@
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import VenueTooltipCard from '@/components/map/VenueTooltipCard'
 import type { GeoJSONFeature } from '@/lib/api'
 
+interface MockLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  children?: ReactNode
+  to?: string
+  params?: Record<string, string>
+}
+
 vi.mock('@tanstack/react-router', () => ({
-  Link: ({ children, to, ...props }: any) => <a href={to} {...props}>{children}</a>,
+  Link: ({ children, to, params: _params, ...props }: MockLinkProps) => <a href={to} {...props}>{children}</a>,
 }))
 
 const mockVenue: GeoJSONFeature = {

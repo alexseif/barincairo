@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useVenuesQuery } from '@/lib/hooks'
-import { ExternalLink, MapPin, Clock, DollarSign, Image as ImageIcon, Search, Tag } from 'lucide-react'
+import { ExternalLink, MapPin, Clock, Image as ImageIcon, Search } from 'lucide-react'
 
 export default function VenuesListPage() {
   const { data, isLoading, error } = useVenuesQuery()

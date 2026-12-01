@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Map as MapLibreMapInstance, Marker as MapLibreMarker } from "maplibre-gl";
 import type { GeoJSONFeature, GeoJSONFeatureCollection } from "@/lib/api";
 import VenueTooltipCard from "./VenueTooltipCard";
 
@@ -14,8 +15,8 @@ const DOWNTOWN_CAIRO_CENTER: [number, number] = [31.2389, 30.0444];
 
 export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<any>(null);
-  const markersRef = useRef<any[]>([]);
+  const mapRef = useRef<MapLibreMapInstance | null>(null);
+  const markersRef = useRef<MapLibreMarker[]>([]);
   const [mapLoaded, setMapLoaded] = useState(false);
 
   useEffect(() => {

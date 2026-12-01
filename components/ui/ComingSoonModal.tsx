@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { X, Sparkles, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { subscribeUser } from "@/lib/api";
 
@@ -10,7 +10,11 @@ interface ComingSoonModalProps {
 }
 
 export default function ComingSoonModal({ isOpen: controlledIsOpen, onClose }: ComingSoonModalProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalIsOpen, setInternalIsOpen] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !sessionStorage.getItem("bar_in_cairo_coming_soon_dismissed");
+  });
+  const isOpen = controlledIsOpen !== undefined ? controlledIsOpen : internalIsOpen;
   const [name, setName] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
   const [email, setEmail] = useState("");
@@ -18,20 +22,8 @@ export default function ComingSoonModal({ isOpen: controlledIsOpen, onClose }: C
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
-  useEffect(() => {
-    if (controlledIsOpen !== undefined) {
-      setIsOpen(controlledIsOpen);
-      return;
-    }
-
-    const dismissed = sessionStorage.getItem("bar_in_cairo_coming_soon_dismissed");
-    if (!dismissed) {
-      setIsOpen(true);
-    }
-  }, [controlledIsOpen]);
-
   const handleClose = () => {
-    setIsOpen(false);
+    setInternalIsOpen(false);
     sessionStorage.setItem("bar_in_cairo_coming_soon_dismissed", "true");
     if (onClose) onClose();
   };

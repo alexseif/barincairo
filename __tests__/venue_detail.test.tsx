@@ -1,8 +1,15 @@
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { render, screen, waitFor } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import VenueDetailPage from '@/src/pages/VenueDetailPage'
 import * as api from '@/lib/api'
+
+interface MockLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  children?: ReactNode
+  to?: string
+  params?: Record<string, string>
+}
 
 vi.mock('@/components/map/MapLibreMap', () => ({
   default: () => <div data-testid="mock-map">Map Component Loaded</div>,
@@ -10,7 +17,7 @@ vi.mock('@/components/map/MapLibreMap', () => ({
 
 vi.mock('@tanstack/react-router', () => ({
   useParams: () => ({ slug: 'horeya-bar' }),
-  Link: ({ children, to, ...props }: any) => <a href={to} {...props}>{children}</a>,
+  Link: ({ children, to, params: _params, ...props }: MockLinkProps) => <a href={to} {...props}>{children}</a>,
 }))
 
 const mockVenueDetail: api.GeoJSONFeature = {

@@ -1,12 +1,19 @@
+import type { AnchorHTMLAttributes, ReactNode } from 'react'
 import { render, screen, waitFor, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import HomePage from '@/src/pages/HomePage'
 import * as api from '@/lib/api'
 
+interface MockLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
+  children?: ReactNode
+  to?: string
+  params?: Record<string, string>
+}
+
 // Mock MapLibre component to avoid WebGL context requirements in jsdom
 vi.mock('@/components/map/MapLibreMap', () => ({
-  default: ({ selectedVenue }: { selectedVenue: any }) => (
+  default: ({ selectedVenue }: { selectedVenue: api.GeoJSONFeature | null }) => (
     <div data-testid="mock-map">
       Map Component Loaded - {selectedVenue?.properties?.name || 'No selection'}
     </div>
@@ -16,7 +23,7 @@ vi.mock('@/components/map/MapLibreMap', () => ({
 vi.mock('@tanstack/react-router', () => ({
   useSearch: () => ({ vibe: 'all', price_range: 'all' }),
   useNavigate: () => vi.fn(),
-  Link: ({ children, ...props }: any) => <a {...props}>{children}</a>,
+  Link: ({ children, to: _to, params: _params, ...props }: MockLinkProps) => <a {...props}>{children}</a>,
 }))
 
 const mockBackendVenuesResponse: api.GeoJSONFeatureCollection = {

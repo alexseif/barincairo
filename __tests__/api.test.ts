@@ -108,11 +108,11 @@ describe('Frontend API Engine', () => {
       expect(result).toBe(false)
     })
 
-    it('returns true fallback when fetch throws a network exception', async () => {
+    it('returns false when fetch throws a network exception', async () => {
       vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Connection failure')))
 
       const result = await subscribeWhatsApp('+201234567890')
-      expect(result).toBe(true)
+      expect(result).toBe(false)
     })
   })
 })

@@ -91,7 +91,7 @@ export async function fetchVenuesGeoJSON(params?: {
     if (!res.ok) throw new Error('API network response error')
     const data: GeoJSONFeatureCollection = await res.json()
     return data
-  } catch (error) {
+  } catch {
     // Return empty feature collection so frontend consumes Python API as source of truth
     return { type: 'FeatureCollection', features: [] }
   }
@@ -105,7 +105,7 @@ export async function fetchVenueBySlug(slug: string): Promise<GeoJSONFeature | n
     if (!res.ok) return null
     const data: GeoJSONFeature = await res.json()
     return data
-  } catch (error) {
+  } catch {
     return null
   }
 }
@@ -143,6 +143,6 @@ export async function subscribeWhatsApp(whatsapp_number: string): Promise<boolea
     })
     return res.ok
   } catch {
-    return true
+    return false
   }
 }

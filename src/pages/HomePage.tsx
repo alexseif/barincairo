@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -18,12 +18,10 @@ import {
 } from "lucide-react";
 const MapLibreMap = lazy(() => import("@/components/map/MapLibreMap"));
 import {
-  fetchVenuesGeoJSON,
   getVenueName,
   getVenueDescription,
   getVenueAddress,
   type GeoJSONFeature,
-  type GeoJSONFeatureCollection,
 } from "@/lib/api";
 import PersonalCrawlCard from "@/components/ui/PersonalCrawlCard";
 import ComingSoonModal from "@/components/ui/ComingSoonModal";
@@ -87,39 +85,29 @@ export default function HomePage() {
     price_range: activePriceFilter !== "all" ? activePriceFilter : undefined,
   };
 
-  const { data: venuesData = { type: "FeatureCollection", features: [] }, isLoading: loading } = useVenuesQuery(filters);
-
-  useEffect(() => {
-    if (venuesData.features.length > 0) {
-      setSelectedFeature((prev) => {
-        if (prev && venuesData.features.some((f) => f.properties.id === prev.properties.id)) {
-          return prev;
-        }
-        return venuesData.features[0];
-      });
-      setCarouselIndex(0);
-    } else {
-      setSelectedFeature(null);
-      setCarouselIndex(0);
-    }
-  }, [venuesData]);
+  const { data: venuesData = { type: "FeatureCollection", features: [] } } = useVenuesQuery(filters);
 
   // Selected Carousel Features (Top 3 venues or filtered features)
   const carouselVenues = venuesData.features.slice(0, 3);
+  const safeCarouselIndex = carouselVenues.length > 0 ? carouselIndex % carouselVenues.length : 0;
+  const effectiveSelectedFeature =
+    selectedFeature && venuesData.features.some((f) => f.properties.id === selectedFeature.properties.id)
+      ? selectedFeature
+      : venuesData.features[0] || null;
   const activeCarouselFeature =
-    selectedFeature || carouselVenues[carouselIndex] || venuesData.features[0] || null;
+    effectiveSelectedFeature || carouselVenues[safeCarouselIndex] || venuesData.features[0] || null;
   const selectedProps = activeCarouselFeature?.properties;
 
   const handlePrevCarousel = () => {
     if (carouselVenues.length === 0) return;
-    const nextIdx = (carouselIndex - 1 + carouselVenues.length) % carouselVenues.length;
+    const nextIdx = (safeCarouselIndex - 1 + carouselVenues.length) % carouselVenues.length;
     setCarouselIndex(nextIdx);
     setSelectedFeature(carouselVenues[nextIdx]);
   };
 
   const handleNextCarousel = () => {
     if (carouselVenues.length === 0) return;
-    const nextIdx = (carouselIndex + 1) % carouselVenues.length;
+    const nextIdx = (safeCarouselIndex + 1) % carouselVenues.length;
     setCarouselIndex(nextIdx);
     setSelectedFeature(carouselVenues[nextIdx]);
   };
@@ -331,7 +319,7 @@ export default function HomePage() {
             >
               <MapLibreMap
                 venues={venuesData}
-                selectedVenue={selectedFeature}
+                selectedVenue={effectiveSelectedFeature}
                 onSelectVenue={(venue) => {
                   setSelectedFeature(venue);
                   if (venue) {
@@ -379,7 +367,7 @@ export default function HomePage() {
                 </button>
 
                 <span className="font-mono text-[0.75rem] text-primary/70 uppercase tracking-widest">
-                  0{carouselIndex + 1} / 0{carouselVenues.length}
+                  0{safeCarouselIndex + 1} / 0{carouselVenues.length}
                 </span>
 
                 <button
