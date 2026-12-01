@@ -1,5 +1,7 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
-from geoalchemy2.functions import ST_MakeEnvelope, ST_Within, ST_X, ST_Y
+from geoalchemy2.functions import ST_X, ST_Y, ST_MakeEnvelope, ST_Within
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -21,7 +23,7 @@ router = APIRouter()
 @router.get("/categories", response_model=list[CategoryResponse])
 async def list_categories(
     response: Response,
-    session: AsyncSession = Depends(get_async_session),
+    session: Annotated[AsyncSession, Depends(get_async_session)],
 ) -> list[CategoryResponse]:
     response.headers["Cache-Control"] = "public, max-age=3600, s-maxage=3600"
     result = await session.execute(select(Category).order_by(Category.name))
@@ -32,7 +34,7 @@ async def list_categories(
 @router.get("/vibes", response_model=list[VibeTagResponse])
 async def list_vibes(
     response: Response,
-    session: AsyncSession = Depends(get_async_session),
+    session: Annotated[AsyncSession, Depends(get_async_session)],
 ) -> list[VibeTagResponse]:
     response.headers["Cache-Control"] = "public, max-age=3600, s-maxage=3600"
     result = await session.execute(select(VibeTag).order_by(VibeTag.name))
@@ -42,11 +44,11 @@ async def list_vibes(
 
 @router.get("/venues", response_model=GeoJSONFeatureCollection)
 async def list_venues_geojson(
+    session: Annotated[AsyncSession, Depends(get_async_session)],
     bbox: str | None = Query(None, description="min_lng,min_lat,max_lng,max_lat"),
     category: str | None = Query(None, description="Category slug filter"),
     price_range: str | None = Query(None, description="Price range filter e.g. $, $$, $$$"),
     vibe: str | None = Query(None, description="Vibe tag slug filter"),
-    session: AsyncSession = Depends(get_async_session),
 ) -> GeoJSONFeatureCollection:
     stmt = (
         select(Venue, ST_X(Venue.location).label("lng"), ST_Y(Venue.location).label("lat"))
@@ -117,7 +119,7 @@ async def list_venues_geojson(
 @router.get("/venues/{slug}", response_model=GeoJSONFeature)
 async def get_venue_detail(
     slug: str,
-    session: AsyncSession = Depends(get_async_session),
+    session: Annotated[AsyncSession, Depends(get_async_session)],
 ) -> GeoJSONFeature:
     stmt = (
         select(Venue, ST_X(Venue.location).label("lng"), ST_Y(Venue.location).label("lat"))

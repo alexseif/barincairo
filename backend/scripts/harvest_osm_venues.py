@@ -1,10 +1,12 @@
 import asyncio
 import logging
+
 from geoalchemy2.elements import WKTElement
-from sqlalchemy import select, delete
+from sqlalchemy import delete, select
+
 from app.core.database import AsyncSessionLocal
-from app.models.venues import Venue, Category, VibeTag, venue_vibes
 from app.models.venue_staging import VenueStaging
+from app.models.venues import Category, Venue, VibeTag, venue_vibes
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)

@@ -1,5 +1,7 @@
 import pytest
+
 from app.core.gmaps_parser import parse_google_maps_url, slugify
+
 
 def test_slugify():
     assert slugify("Cap D'Or - Bar") == "cap-dor-bar"

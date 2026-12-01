@@ -9,6 +9,7 @@ import httpx
 from dotenv import load_dotenv
 from geoalchemy2.elements import WKTElement
 from sqlalchemy import func, select
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.core.database import AsyncSessionLocal
 from app.models.venue_staging import VenueStaging
@@ -241,7 +242,7 @@ def main() -> None:
     try:
         records = asyncio.run(extract_and_stage_venues(location=args.location, qty=args.qty, dry_run=args.dry_run))
         print(f"Extraction summary: {len(records)} record(s) staged.")
-    except Exception as e:
+    except (ValueError, RuntimeError, httpx.HTTPError, SQLAlchemyError) as e:
         logger.error(f"Extraction failed: {e}")
         sys.exit(1)
 

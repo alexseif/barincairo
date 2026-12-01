@@ -4,6 +4,7 @@ import re
 import unicodedata
 import urllib.parse
 from typing import Any
+
 import httpx
 
 logger = logging.getLogger(__name__)
@@ -58,7 +59,7 @@ async def parse_google_maps_url(url: str) -> dict[str, Any]:
             final_url = str(res.url)
             if res.status_code == 200:
                 html_content = res.text
-        except Exception as e:
+        except (httpx.HTTPError, ValueError) as e:
             logger.warning(f"Could not resolve redirect/HTML for '{url}': {e}")
             final_url = url
 
@@ -149,7 +150,7 @@ async def parse_google_maps_url(url: str) -> dict[str, Any]:
                     if s_data.get("status") == "OK" and s_data.get("results"):
                         top_res = s_data["results"][0]
                         place_id = top_res.get("place_id")
-                except Exception as e:
+                except (httpx.HTTPError, ValueError) as e:
                     logger.warning(f"Error querying Google Place Text Search API for '{name}': {e}")
 
             # 6b. Fetch Place Details if place_id exists
@@ -188,7 +189,7 @@ async def parse_google_maps_url(url: str) -> dict[str, Any]:
                             photo_ref = photos[0].get("photo_reference")
                             if photo_ref:
                                 photo_url = f"https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photo_reference={photo_ref}&key={api_key}"
-                except Exception as e:
+                except (httpx.HTTPError, ValueError) as e:
                     logger.warning(f"Error querying Google Place Details API for place_id '{place_id}': {e}")
 
     # Fallback coordinates if missing: Downtown Cairo (30.0444, 31.2357)

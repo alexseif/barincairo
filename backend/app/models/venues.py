@@ -1,5 +1,5 @@
 from geoalchemy2 import Geometry
-from geoalchemy2.elements import WKTElement
+from geoalchemy2.elements import WKBElement, WKTElement
 from geoalchemy2.shape import to_shape
 from sqlalchemy import (
     Boolean,
@@ -13,7 +13,6 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
-
 
 # Many-to-Many Junction Table for Venues and Vibe Tags
 venue_vibes = Table(
@@ -60,7 +59,7 @@ class Venue(TimestampMixin, Base):
     description: Mapped[str | None] = mapped_column(Text, nullable=True)
     address: Mapped[str] = mapped_column(String(255), nullable=False)
     google_maps_url: Mapped[str | None] = mapped_column(Text, nullable=True)
-    location: Mapped[object] = mapped_column(
+    location: Mapped[WKBElement | WKTElement] = mapped_column(
         Geometry(geometry_type="POINT", srid=4326, spatial_index=True),
         nullable=False,
     )
@@ -76,12 +75,12 @@ class Venue(TimestampMixin, Base):
 
     @property
     def latitude(self) -> float | None:
-        if self.location is None:
+        if not isinstance(self.location, (WKBElement, WKTElement)):
             return None
         try:
             shape = to_shape(self.location)
             return float(shape.y)
-        except Exception:
+        except (TypeError, ValueError):
             return None
 
     @latitude.setter
@@ -93,12 +92,12 @@ class Venue(TimestampMixin, Base):
 
     @property
     def longitude(self) -> float | None:
-        if self.location is None:
+        if not isinstance(self.location, (WKBElement, WKTElement)):
             return None
         try:
             shape = to_shape(self.location)
             return float(shape.x)
-        except Exception:
+        except (TypeError, ValueError):
             return None
 
     @longitude.setter

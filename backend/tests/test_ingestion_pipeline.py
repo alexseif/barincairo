@@ -1,3 +1,4 @@
+import httpx
 import pytest
 from geoalchemy2.elements import WKTElement
 from pydantic import ValidationError
@@ -142,7 +143,7 @@ async def test_phase1_extraction_by_district_and_qty():
     try:
         with pytest.raises(ValueError):
             await extract_and_stage_venues(location="heliopolis", qty=2, dry_run=True)
-    except Exception:
+    except (httpx.HTTPError, OSError):
         pytest.skip("External Google API network call timed out or network unavailable")
 
 

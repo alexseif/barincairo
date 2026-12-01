@@ -1,3 +1,5 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,7 +14,7 @@ router = APIRouter()
 @router.post("/subscribers", response_model=SubscriberResponse, status_code=status.HTTP_201_CREATED)
 async def create_subscriber(
     payload: SubscriberCreate,
-    session: AsyncSession = Depends(get_async_session),
+    session: Annotated[AsyncSession, Depends(get_async_session)],
 ) -> SubscriberResponse:
     existing = None
     wa = payload.whatsapp_number.strip() if payload.whatsapp_number else None

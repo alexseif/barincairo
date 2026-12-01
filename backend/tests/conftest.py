@@ -47,9 +47,9 @@ def _configure_test_database_env() -> tuple[str, str, str, int, str]:
 _DB_USER, _DB_PASSWORD, _DB_HOST, _DB_PORT, _TEST_DB_NAME = _configure_test_database_env()
 
 # Import app modules strictly after DATABASE_URL is pinned to the isolated test DB
-from app.core.config import settings  # noqa: E402
-from app.core.database import AsyncSessionLocal, engine  # noqa: E402
-from app.models import Base, Category  # noqa: E402
+from app.core.config import settings
+from app.core.database import AsyncSessionLocal, engine
+from app.models import Base, Category
 
 
 @pytest.fixture(scope="session", autouse=True)

@@ -1,8 +1,8 @@
 import pytest
 from geoalchemy2 import WKTElement
-from geoalchemy2.shape import to_shape
-from app.models.venues import Category, VibeTag, Venue
+
 from app.models.venue_staging import VenueStaging
+from app.models.venues import Category, Venue, VibeTag
 
 
 def test_category_single_language():

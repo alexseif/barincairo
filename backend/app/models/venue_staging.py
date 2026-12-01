@@ -1,7 +1,7 @@
 import uuid
 
 from geoalchemy2 import Geometry
-from geoalchemy2.elements import WKTElement
+from geoalchemy2.elements import WKBElement, WKTElement
 from geoalchemy2.shape import to_shape
 from sqlalchemy import String, Text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
@@ -19,7 +19,7 @@ class VenueStaging(TimestampMixin, Base):
     name_raw: Mapped[str] = mapped_column(String(255), nullable=False)
     address_raw: Mapped[str] = mapped_column(Text, nullable=False)
     working_hours: Mapped[str | None] = mapped_column(String(100), nullable=True)
-    location: Mapped[object] = mapped_column(
+    location: Mapped[WKBElement | WKTElement] = mapped_column(
         Geometry(geometry_type="POINT", srid=4326, spatial_index=True),
         nullable=False,
     )
@@ -29,12 +29,12 @@ class VenueStaging(TimestampMixin, Base):
 
     @property
     def latitude(self) -> float | None:
-        if self.location is None:
+        if not isinstance(self.location, (WKBElement, WKTElement)):
             return None
         try:
             shape = to_shape(self.location)
             return float(shape.y)
-        except Exception:
+        except (TypeError, ValueError):
             return None
 
     @latitude.setter
@@ -46,12 +46,12 @@ class VenueStaging(TimestampMixin, Base):
 
     @property
     def longitude(self) -> float | None:
-        if self.location is None:
+        if not isinstance(self.location, (WKBElement, WKTElement)):
             return None
         try:
             shape = to_shape(self.location)
             return float(shape.x)
-        except Exception:
+        except (TypeError, ValueError):
             return None
 
     @longitude.setter

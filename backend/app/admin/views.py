@@ -1,10 +1,12 @@
 from typing import Any, ClassVar
 
+import httpx
 from sqladmin import BaseView, ModelView, expose
 from sqladmin.filters import AllUniqueStringValuesFilter, BooleanFilter
+from sqlalchemy.exc import SQLAlchemyError
 from starlette.requests import Request
 from starlette.responses import HTMLResponse, RedirectResponse
-from wtforms import Field, FloatField, Form, validators
+from wtforms import FloatField, Form, validators  # type: ignore[import-untyped]
 
 from app.models.subscribers import Subscriber
 from app.models.user import User
@@ -16,9 +18,9 @@ class UserAdmin(ModelView, model=User):
     column_list: ClassVar = ["id", "email", "is_active", "is_superuser", "is_verified", "created_at"]
     column_searchable_list: ClassVar = ["email"]
     column_filters: ClassVar = [
-        BooleanFilter(User.is_active),
-        BooleanFilter(User.is_superuser),
-        BooleanFilter(User.is_verified),
+        BooleanFilter("is_active"),
+        BooleanFilter("is_superuser"),
+        BooleanFilter("is_verified"),
     ]
     icon = "fa-solid fa-users"
 
@@ -198,7 +200,7 @@ class ScraperAdminView(BaseView):
             location = form.get("location", "downtown")
             qty_raw = form.get("qty", "10")
             try:
-                qty = int(qty_raw)
+                qty = int(str(qty_raw))
             except ValueError:
                 qty = 10
 
@@ -210,7 +212,7 @@ class ScraperAdminView(BaseView):
                     return RedirectResponse("/admin/venue-staging/list", status_code=303)
                 else:
                     info_message = f"Extraction completed, but 0 new un-staged venues were found for location '{location}' (they may already exist in staging/production, or Google returned 0 results)."
-            except Exception as exc:
+            except (ValueError, RuntimeError, httpx.HTTPError, SQLAlchemyError) as exc:
                 error_message = str(exc)
 
         alert_html = ""
@@ -261,31 +263,32 @@ class AddVenueFromUrlAdminView(BaseView):
 
     @expose("/add-venue-url", methods=["GET", "POST"])
     async def add_venue_from_url_page(self, request: Request) -> Any:
-        from sqlalchemy import select
         from geoalchemy2.elements import WKTElement
+        from sqlalchemy import select
+
         from app.core.database import AsyncSessionLocal
         from app.core.gmaps_parser import parse_google_maps_url, slugify
 
         error_message = None
-        form_data = await request.form() if request.method == "POST" else {}
-        action = form_data.get("action")
+        form_data = await request.form() if request.method == "POST" else None
+        action = form_data.get("action") if form_data is not None else None
 
         # Step 3: Handle Venue Creation & Save
-        if request.method == "POST" and action == "save":
+        if request.method == "POST" and form_data is not None and action == "save":
             try:
                 name = str(form_data.get("name", "")).strip()
                 slug = str(form_data.get("slug", "")).strip()
                 address = str(form_data.get("address", "")).strip()
                 gmaps_url = str(form_data.get("google_maps_url", "")).strip()
-                lat = float(form_data.get("latitude", 30.0444))
-                lng = float(form_data.get("longitude", 31.2357))
-                category_id = int(form_data.get("category_id", 1))
+                lat = float(str(form_data.get("latitude", "30.0444")))
+                lng = float(str(form_data.get("longitude", "31.2357")))
+                category_id = int(str(form_data.get("category_id", "1")))
                 price_range = str(form_data.get("price_range", "$$")).strip()
                 working_hours = str(form_data.get("working_hours", "")).strip() or None
                 vibe_description = str(form_data.get("vibe_description", "")).strip() or None
                 description = str(form_data.get("description", "")).strip() or None
                 photo_url = str(form_data.get("photo_url", "")).strip() or None
-                vibe_ids = [int(v) for v in form_data.getlist("vibe_ids")]
+                vibe_ids = [int(str(v)) for v in form_data.getlist("vibe_ids")]
 
                 async with AsyncSessionLocal() as session:
                     base_slug = slugify(slug or name) or "venue"
@@ -320,18 +323,22 @@ class AddVenueFromUrlAdminView(BaseView):
                     session.add(new_venue)
                     await session.commit()
                     return RedirectResponse("/admin/venue/list", status_code=303)
-            except Exception as exc:
-                error_message = f"Failed to save venue: {str(exc)}"
+            except (ValueError, SQLAlchemyError) as exc:
+                error_message = f"Failed to save venue: {exc!s}"
 
         # Step 2: Handle URL Parsing & Render Pre-filled Edit Form
-        url_input = str(form_data.get("url", "")).strip() if request.method == "POST" else request.query_params.get("url", "").strip()
+        url_input = (
+            str(form_data.get("url", "")).strip()
+            if form_data is not None
+            else request.query_params.get("url", "").strip()
+        )
         parsed_data = None
 
         if url_input and (action == "fetch" or request.method == "POST"):
             try:
                 parsed_data = await parse_google_maps_url(url_input)
-            except Exception as exc:
-                error_message = f"Failed to parse Google Maps URL: {str(exc)}"
+            except (ValueError, httpx.HTTPError) as exc:
+                error_message = f"Failed to parse Google Maps URL: {exc!s}"
 
         # Load categories and vibes from DB for the form
         async with AsyncSessionLocal() as session:

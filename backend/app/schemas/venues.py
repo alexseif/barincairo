@@ -1,6 +1,6 @@
-import re
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, HttpUrl
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 # Price Range Enum/Literal standard
 PriceRange = Literal["$", "$$", "$$$", "$$$$"]

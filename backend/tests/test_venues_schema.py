@@ -4,14 +4,12 @@ from pydantic import ValidationError
 from app.schemas.venues import (
     CategoryBase,
     CategoryResponse,
-    GeoJSONFeature,
-    GeoJSONFeatureCollection,
     GeoJSONGeometry,
-    VibeTagBase,
-    VibeTagResponse,
     VenueCreate,
     VenueProperties,
     VenueUpdate,
+    VibeTagBase,
+    VibeTagResponse,
 )
 
 
