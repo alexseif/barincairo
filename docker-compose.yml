@@ -49,16 +49,18 @@ services:
     volumes:
       - ./backend:/app
 
-  # --- Next.js Frontend ---
+  # --- Vite React SPA Frontend ---
   frontend:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-${NEXT_PUBLIC_API_URL:-https://api.barincairo.com}}
     container_name: barincairo_frontend
     restart: always
     environment:
       NODE_ENV: production
-      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://api.barincairo.com}
+      VITE_API_URL: ${VITE_API_URL:-${NEXT_PUBLIC_API_URL:-https://api.barincairo.com}}
     depends_on:
       - api
     networks:

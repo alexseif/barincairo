@@ -9,6 +9,10 @@ RUN npm ci --legacy-peer-deps
 # Copy application source code
 COPY . .
 
+# Inject Vite build-time API URL
+ARG VITE_API_URL=https://api.barincairo.com
+ENV VITE_API_URL=$VITE_API_URL
+
 # Build Vite SPA production bundle
 RUN npm run build
 
