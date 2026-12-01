@@ -55,6 +55,7 @@ def test_two_citation_gate_validation():
 
 @pytest.mark.asyncio
 async def test_end_to_end_ingestion_pipeline():
+    test_place_id = "ChIJ_pipeline_test_venue_999"
     try:
         bbox = (30.0380, 31.2300, 30.0520, 31.2480)
 
@@ -64,7 +65,6 @@ async def test_end_to_end_ingestion_pipeline():
 
         async with AsyncSessionLocal() as session:
             # Create a unique test venue staging record for testing enrichment & promotion
-            test_place_id = "ChIJ_pipeline_test_venue_999"
 
             # Cleanup if left over
             existing = (await session.execute(select(VenueStaging).where(VenueStaging.place_id == test_place_id))).scalar_one_or_none()
@@ -125,12 +125,15 @@ async def test_end_to_end_ingestion_pipeline():
             assert len(photos) >= 1
     finally:
         from sqlalchemy import delete
-        from app.models.venues import Category
+
         async with AsyncSessionLocal() as session:
-            await session.execute(delete(VenuePhoto))
-            await session.execute(delete(Venue))
-            await session.execute(delete(VenueStaging))
-            await session.execute(delete(Category).where(Category.slug == "bars"))
+            target_slug = test_place_id.lower().replace("_", "-")
+            venue_res = await session.execute(select(Venue).where(Venue.slug == target_slug))
+            target_venue = venue_res.scalar_one_or_none()
+            if target_venue:
+                await session.execute(delete(VenuePhoto).where(VenuePhoto.venue_id == target_venue.id))
+                await session.execute(delete(Venue).where(Venue.id == target_venue.id))
+            await session.execute(delete(VenueStaging).where(VenueStaging.place_id == test_place_id))
             await session.commit()
 
 
