@@ -112,6 +112,11 @@ export default function HomePage() {
     setSelectedFeature(carouselVenues[nextIdx]);
   };
 
+  const cleanPhone = CONTACT_CONFIG.WHATSAPP_NUMBER.replace(/[^0-9]/g, "");
+  const headerWaUrl = cleanPhone
+    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(CONTACT_CONFIG.DEFAULT_WA_MESSAGE)}`
+    : `https://wa.me/?text=${encodeURIComponent(CONTACT_CONFIG.DEFAULT_WA_MESSAGE)}`;
+
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
       {/* Header Navigation */}
@@ -128,7 +133,7 @@ export default function HomePage() {
             </span>
             {/* Header Site Tagline: 11px (0.6875rem) */}
             <span className="hidden border-l border-border pl-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-muted-foreground sm:block">
-              The Downtown Index
+              The Downtown Guide
             </span>
           </a>
 
@@ -160,11 +165,13 @@ export default function HomePage() {
               Our Guide
             </a>
             <a
-              href="#subscribe"
+              href={headerWaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileNav(false)}
               className="border border-primary px-4 py-2 text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
             >
-              WhatsApp Dispatch <ArrowUpRight className="ml-1 inline size-3" />
+              WhatsApp <ArrowUpRight className="ml-1 inline size-3" />
             </a>
           </nav>
 
@@ -196,7 +203,7 @@ export default function HomePage() {
 
         <div className="flex max-w-lg flex-col gap-6 lg:pb-2 lg:pl-14">
           <p className="font-serif text-xl leading-relaxed text-primary/80 lg:text-2xl">
-            A living spatial index to the bars, backrooms, rooftop corners, and historic
+            A living guide to the bars, backrooms, rooftop corners, and historic
             spots of{" "}
             {/* Hero tooltip for Wust El Balad -> Downtown */}
             <span className="group relative cursor-help underline decoration-accent decoration-dotted underline-offset-4 font-medium text-primary">
@@ -208,13 +215,13 @@ export default function HomePage() {
             , Cairo.
           </p>
           <div className="flex items-center gap-3 border-t border-border pt-4 font-mono text-[0.625rem] uppercase tracking-[0.18em] text-muted-foreground">
-            <span className="size-2 rounded-full bg-accent" /> First Edition · Python API
-            Live Stream
+            <span className="size-2 rounded-full bg-accent" /> First Edition · Downtown
+            Cairo Guide
           </div>
         </div>
       </section>
 
-      {/* Interactive WebGL Map & Filter Controls */}
+      {/* Interactive Map & Filter Controls */}
       <section id="map" className="relative border-y border-primary/25 bg-card">
         <div className="mx-auto max-w-[1440px] px-5 py-5 lg:px-10">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-primary/20 pb-4">
@@ -224,7 +231,7 @@ export default function HomePage() {
               </span>
               <span className="text-muted-foreground">/</span>
               <span className="font-mono text-[0.625rem] uppercase tracking-[0.2em] text-muted-foreground">
-                Downtown · {venuesData.features.length} Spots Indexed
+                Downtown · {venuesData.features.length} Spots
               </span>
             </div>
 

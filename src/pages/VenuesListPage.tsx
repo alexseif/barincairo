@@ -33,20 +33,20 @@ export default function VenuesListPage() {
                 ← Return to Map
               </Link>
               <span className="text-xs px-2 py-0.5 rounded-full bg-[#ad793b]/10 text-[#ad793b] font-medium border border-[#ad793b]/20">
-                Audit & Ingestion Review
+                Cairo Bar Directory
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-serif font-bold text-[#24332d] mt-1">
-              Ingested Venues Directory
+              Downtown Cairo Bars
             </h1>
             <p className="text-xs sm:text-sm text-[#24332d]/70 mt-0.5">
-              Review harvested venue coordinates, authentic photography assets, and metadata status.
+              Browse our curated list of historic bars, rooftops, and hidden spots across Cairo.
             </p>
           </div>
 
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <div className="text-sm font-medium px-3 py-1.5 bg-[#ede7d8] rounded-lg border border-[#ad793b]/20 text-[#24332d]">
-              Total Active Venues: <strong className="text-[#ad793b]">{features.length}</strong>
+              Total Bars: <strong className="text-[#ad793b]">{features.length}</strong>
             </div>
           </div>
         </div>
@@ -96,13 +96,13 @@ export default function VenuesListPage() {
         {/* Loading / Error States */}
         {isLoading && (
           <div className="py-20 text-center text-[#24332d]/60 font-serif">
-            Loading ingested venue records from PostGIS database...
+            Loading bars...
           </div>
         )}
 
         {error && (
           <div className="py-12 px-6 bg-red-50 text-red-700 rounded-xl border border-red-200 text-center my-6">
-            Failed to load venues. Ensure the backend container is running.
+            Unable to load bars right now. Please try again shortly.
           </div>
         )}
 
@@ -131,7 +131,7 @@ export default function VenuesListPage() {
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center text-[#24332d]/40">
                       <ImageIcon className="w-8 h-8 mb-1" />
-                      <span className="text-xs">No image asset</span>
+                      <span className="text-xs">No photo yet</span>
                     </div>
                   )}
 
@@ -150,9 +150,9 @@ export default function VenuesListPage() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="absolute bottom-2 right-2 px-2 py-1 rounded bg-[#24332d]/80 text-[#ede7d8] text-[10px] hover:bg-[#24332d] flex items-center gap-1 backdrop-blur-xs"
-                      title="Inspect full resolution asset"
+                      title="View full resolution photo"
                     >
-                      <span>Inspect Photo</span>
+                      <span>View Photo</span>
                       <ExternalLink className="w-2.5 h-2.5" />
                     </a>
                   )}

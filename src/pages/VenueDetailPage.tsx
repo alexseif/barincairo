@@ -54,13 +54,13 @@ export default function VenueDetailPage() {
             Establishment Not Found
           </h1>
           <p className="text-muted-foreground text-sm mb-6">
-            We couldn't locate a venue matching "<span className="font-mono">{slug}</span>" in our index.
+            We couldn't locate a venue matching "<span className="font-mono">{slug}</span>" in our guide.
           </p>
           <Link
             to="/"
             className="inline-flex items-center gap-2 border border-primary bg-primary px-5 py-2.5 text-sm font-mono uppercase tracking-wider text-primary-foreground transition-colors hover:bg-accent hover:border-accent"
           >
-            <ArrowLeft className="size-4" /> Return to Index
+            <ArrowLeft className="size-4" /> Return to Guide
           </Link>
         </div>
       </main>
@@ -82,7 +82,7 @@ export default function VenueDetailPage() {
               bar<span className="text-accent">in</span>cairo
             </span>
             <span className="hidden border-l border-border pl-3 font-mono text-[0.6875rem] uppercase tracking-[0.22em] text-muted-foreground sm:block">
-              Downtown Index
+              Downtown Guide
             </span>
           </Link>
 
@@ -90,7 +90,7 @@ export default function VenueDetailPage() {
             to="/"
             className="flex items-center gap-2 font-mono text-[0.75rem] uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-primary"
           >
-            <ArrowLeft className="size-4" /> Back to Index
+            <ArrowLeft className="size-4" /> Back to Guide
           </Link>
         </div>
       </header>
@@ -211,7 +211,7 @@ export default function VenueDetailPage() {
               Location Map
             </h2>
             <span className="font-mono text-[0.75rem] uppercase tracking-widest text-muted-foreground">
-              Downtown Cairo Grid
+              Downtown Cairo
             </span>
           </div>
 
@@ -219,7 +219,7 @@ export default function VenueDetailPage() {
             <Suspense
               fallback={
                 <div className="aspect-[1.8/1] w-full bg-muted flex items-center justify-center font-mono text-xs text-muted-foreground">
-                  Loading map viewport...
+                  Loading map...
                 </div>
               }
             >

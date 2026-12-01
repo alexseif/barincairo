@@ -157,7 +157,7 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
     <div className="relative aspect-[1.1/1] overflow-hidden border border-primary/20 bg-[#d1c5a8] sm:aspect-[1.8/1] lg:aspect-[2.2/1]">
       <div ref={mapContainer} className="h-full w-full" />
       <span className="pointer-events-none absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.2em] text-primary/80 bg-background/80 px-2 py-1 border border-primary/20">
-        Downtown Cairo · WebGL Map
+        Downtown Cairo
       </span>
       <span className="pointer-events-none absolute top-4 right-4 z-10 font-serif text-lg italic text-primary/80 bg-background/80 px-2 py-0.5 border border-primary/20">
         القاهرة

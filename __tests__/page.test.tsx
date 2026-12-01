@@ -146,4 +146,16 @@ describe('Home Page Component API Integration', () => {
       ).toBeInTheDocument()
     })
   })
+
+  it('renders header WhatsApp link opening wa.me directly and omits technical jargon', () => {
+    vi.spyOn(api, 'fetchVenuesGeoJSON').mockResolvedValue(mockBackendVenuesResponse)
+
+    renderWithQueryClient(<HomePage />)
+
+    const headerWhatsAppLink = screen.getByRole('link', { name: /^WhatsApp$/i })
+    expect(headerWhatsAppLink).toHaveAttribute('target', '_blank')
+    expect(headerWhatsAppLink).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(headerWhatsAppLink.getAttribute('href')).toMatch(/^https:\/\/wa\.me\//)
+    expect(screen.queryByText(/Python API/i)).not.toBeInTheDocument()
+  })
 })
