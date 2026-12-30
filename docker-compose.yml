@@ -45,7 +45,13 @@ services:
 
   # --- Vite React SPA Frontend (Nginx) ---
   frontend:
-    image: nginx:alpine
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-}
+        VITE_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-+201004006332}
+        VITE_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-alex.seif@gmail.com}
     container_name: barincairo_frontend
     restart: unless-stopped
     depends_on:
@@ -54,9 +60,6 @@ services:
       - barincairo_net
     ports:
       - "127.0.0.1:${FRONTEND_PORT:-3001}:3000"
-    volumes:
-      - ./dist:/usr/share/nginx/html:ro
-      - ./docker/frontend-nginx.conf:/etc/nginx/conf.d/default.conf:ro
 
 networks:
   barincairo_net:
