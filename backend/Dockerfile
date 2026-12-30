@@ -1,20 +1,32 @@
-FROM python:3.11-slim
+FROM php:8.3-fpm-alpine
 
-WORKDIR /app
+RUN apk add --no-cache \
+    nginx \
+    icu-dev \
+    libzip-dev \
+    zip \
+    unzip \
+    bash \
+    && docker-php-ext-install -j$(nproc) pdo_mysql intl zip opcache \
+    && rm -rf /var/cache/apk/*
 
-# Install system dependencies required for PostGIS/GEOS & asyncpg
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    libpq-dev \
-    libgeos-dev \
-    curl \
-    && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+WORKDIR /var/www/html
+
+ENV APP_ENV=prod
+
+COPY composer.json composer.lock symfony.lock ./
+RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interaction
 
 COPY . .
 
+RUN mkdir -p var/cache var/log /run/nginx \
+    && cp docker/nginx.conf /etc/nginx/http.d/default.conf \
+    && chmod +x docker/entrypoint.sh \
+    && php bin/console assets:install public --no-interaction \
+    && chown -R www-data:www-data var public
+
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]
+ENTRYPOINT ["/var/www/html/docker/entrypoint.sh"]

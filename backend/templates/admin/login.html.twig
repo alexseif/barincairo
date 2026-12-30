@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - barincairo.com</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ede7d8;
+            color: #24332d;
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 1rem;
+        }
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: #fbf9f4;
+            border: 2px solid #24332d;
+            box-shadow: 6px 6px 0 #24332d;
+            padding: 2rem;
+        }
+        h1 {
+            margin: 0 0 0.5rem;
+            font-family: Georgia, serif;
+            font-size: 2rem;
+            letter-spacing: -0.04em;
+        }
+        .accent { color: #ad793b; }
+        p { margin: 0 0 1.5rem; color: #4f5952; font-size: 0.9rem; }
+        label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 0.35rem;
+            font-weight: 600;
+        }
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #24332d;
+            background: #ede7d8;
+            color: #24332d;
+            font-size: 1rem;
+        }
+        button {
+            width: 100%;
+            padding: 0.85rem;
+            border: 1px solid #24332d;
+            background: #24332d;
+            color: #ede7d8;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            cursor: pointer;
+        }
+        button:hover { background: #ad793b; border-color: #ad793b; }
+        .error {
+            background: #fde8e8;
+            border: 1px solid #c53030;
+            color: #9b2c2c;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>bar<span class="accent">in</span>cairo</h1>
+        <p>Sign in to manage Cairo bars and bar hop signups.</p>
+
+        {% if error %}
+            <div class="error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        <form method="post" action="{{ path('admin_login') }}">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" value="{{ last_username }}" required autofocus>
+
+            <label for="password">Password</label>
+            <input id="password" type="password" name="password" required>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit">Sign In</button>
+        </form>
+    </div>
+</body>
+</html>
