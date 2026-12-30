@@ -1,15 +1,24 @@
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { createRouter, createRoute, createRootRoute, Outlet } from '@tanstack/react-router'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { queryClient } from '@/lib/queryClient'
 import HomePage from '@/src/pages/HomePage'
-import VenueDetailPage from '@/src/pages/VenueDetailPage'
-import VenuesListPage from '@/src/pages/VenuesListPage'
 import { z } from 'zod'
 import '@/src/styles/globals.css'
 
+const VenueDetailPage = lazy(() => import('@/src/pages/VenueDetailPage'))
+const VenuesListPage = lazy(() => import('@/src/pages/VenuesListPage'))
+
+const ReactQueryDevtools = import.meta.env.DEV
+  ? lazy(() =>
+      import('@tanstack/react-query-devtools').then((mod) => ({
+        default: mod.ReactQueryDevtools,
+      }))
+    )
+  : () => null
+
 export const venueSearchSchema = z.object({
+  area: z.string().optional().catch('all'),
   vibe: z.string().optional().catch('all'),
   price_range: z.string().optional().catch('all'),
   category: z.string().optional(),
@@ -17,12 +26,24 @@ export const venueSearchSchema = z.object({
 
 export type VenueSearch = z.infer<typeof venueSearchSchema>
 
+const PageFallback = () => (
+  <div className="min-h-screen bg-background flex items-center justify-center font-mono text-xs uppercase tracking-widest text-muted-foreground">
+    Loading Cairo bars...
+  </div>
+)
+
 const rootRoute = createRootRoute({
   component: () => (
     <React.StrictMode>
       <QueryClientProvider client={queryClient}>
-        <Outlet />
-        <ReactQueryDevtools initialIsOpen={false} />
+        <Suspense fallback={<PageFallback />}>
+          <Outlet />
+        </Suspense>
+        {import.meta.env.DEV && (
+          <Suspense fallback={null}>
+            <ReactQueryDevtools initialIsOpen={false} />
+          </Suspense>
+        )}
       </QueryClientProvider>
     </React.StrictMode>
   ),

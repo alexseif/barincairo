@@ -1,7 +1,8 @@
-import { render, screen } from '@testing-library/react'
-import { describe, it, expect } from 'vitest'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { describe, it, expect, vi, beforeEach } from 'vitest'
 import PersonalCrawlCard from '@/components/ui/PersonalCrawlCard'
 import { CONTACT_CONFIG } from '@/lib/config'
+import * as api from '@/lib/api'
 
 describe('PersonalCrawlCard Component', () => {
   const defaultProps = {
@@ -9,28 +10,19 @@ describe('PersonalCrawlCard Component', () => {
     contactEmail: 'hello@barincairo.com',
   }
 
-  it('renders WhatsApp Dispatch section and all 4 Ground Rules in a grid', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('renders bar hop signup section and all 4 Ground Rules', () => {
     render(<PersonalCrawlCard {...defaultProps} />)
 
-    expect(
-      screen.getByRole('heading', {
-        name: /Know where/i,
-      })
-    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Know where/i })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /Ground rules/i })).toBeInTheDocument()
 
-    expect(
-      screen.getByRole('heading', {
-        name: /Ground rules/i,
-      })
-    ).toBeInTheDocument()
-
-    expect(
-      screen.getByText(/building curated bar hop experiences/i)
-    ).toBeInTheDocument()
-
-    expect(screen.getByText(/Intimate Groups \(Max 6–8 people\):/i)).toBeInTheDocument()
-    expect(screen.getByText(/Experience Over Drinking:/i)).toBeInTheDocument()
-    expect(screen.getByText(/Local Respect:/i)).toBeInTheDocument()
+    expect(screen.getByText(/Small Groups \(Max 6 to 8 people\):/i)).toBeInTheDocument()
+    expect(screen.getByText(/Good Hangouts Over Heavy Drinking:/i)).toBeInTheDocument()
+    expect(screen.getByText(/Respect the Neighborhood:/i)).toBeInTheDocument()
     expect(screen.getByText(/Tip Generously:/i)).toBeInTheDocument()
   })
 
@@ -41,41 +33,44 @@ describe('PersonalCrawlCard Component', () => {
     expect(waLink).toBeInTheDocument()
     expect(waLink).toHaveAttribute('target', '_blank')
     expect(waLink).toHaveAttribute('rel', 'noopener noreferrer')
-
-    const href = waLink.getAttribute('href')
-    expect(href).toContain('https://wa.me/201000000000')
-    expect(href).toContain(encodeURIComponent(CONTACT_CONFIG.DEFAULT_WA_MESSAGE))
+    expect(waLink.getAttribute('href')).toContain('https://wa.me/201000000000')
+    expect(waLink.getAttribute('href')).toContain(encodeURIComponent(CONTACT_CONFIG.DEFAULT_WA_MESSAGE))
+    expect(waLink.className).toContain('min-h-[44px]')
   })
 
-  it('renders Email CTA link with encoded mailto parameters and target blank', () => {
+  it('renders Email CTA link with mailto and touch target size', () => {
     render(<PersonalCrawlCard {...defaultProps} />)
 
     const mailLink = screen.getByRole('link', { name: /Send an email/i })
     expect(mailLink).toBeInTheDocument()
     expect(mailLink).toHaveAttribute('target', '_blank')
     expect(mailLink).toHaveAttribute('rel', 'noopener noreferrer')
-
-    const href = mailLink.getAttribute('href')
-    expect(href).toContain('mailto:hello%40barincairo.com')
-    expect(href).toContain(`subject=${encodeURIComponent('Curated Cairo Bar Hop')}`)
+    expect(mailLink.getAttribute('href')).toContain('mailto:hello%40barincairo.com')
+    expect(mailLink.className).toContain('min-h-[44px]')
   })
 
-  it('includes aria-label and touch target classes on CTAs', () => {
+  it('submits a bar hop request through the inline form', async () => {
+    const subSpy = vi.spyOn(api, 'subscribeUser').mockResolvedValue(true)
+
     render(<PersonalCrawlCard {...defaultProps} />)
 
-    const waLink = screen.getByRole('link', { name: /Chat on WhatsApp/i })
-    const mailLink = screen.getByRole('link', { name: /Send an email/i })
+    fireEvent.change(screen.getByLabelText(/Your Name/i), { target: { value: 'Nadia' } })
+    fireEvent.change(screen.getByLabelText(/WhatsApp Number/i), { target: { value: '+201005556677' } })
+    fireEvent.change(screen.getByLabelText(/Which Neighborhood/i), { target: { value: 'zamalek' } })
+    fireEvent.click(screen.getByRole('button', { name: /Send Bar Hop Request/i }))
 
-    expect(waLink).toHaveAttribute(
-      'aria-label',
-      'Chat on WhatsApp to plan a curated Cairo bar crawl'
-    )
-    expect(mailLink).toHaveAttribute(
-      'aria-label',
-      'Send an email to organize a Cairo bar crawl'
-    )
+    await waitFor(() => {
+      expect(subSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          name: 'Nadia',
+          whatsapp_number: '+201005556677',
+          bar_hop_interest: true,
+          preferred_area: 'zamalek',
+          source: 'bar_hop_form',
+        })
+      )
+    })
 
-    expect(waLink.className).toContain('min-h-[44px]')
-    expect(mailLink.className).toContain('min-h-[44px]')
+    expect(await screen.findByText(/Got it! You're on the list\./i)).toBeInTheDocument()
   })
 })

@@ -1,7 +1,16 @@
 import { useQuery, useMutation } from '@tanstack/react-query'
-import { fetchVenuesGeoJSON, fetchVenueBySlug, subscribeWhatsApp, GeoJSONFeatureCollection, GeoJSONFeature } from '@/lib/api'
+import {
+  fetchVenuesGeoJSON,
+  fetchVenueBySlug,
+  subscribeUser,
+  subscribeWhatsApp,
+  type GeoJSONFeatureCollection,
+  type GeoJSONFeature,
+  type SubscribePayload,
+} from '@/lib/api'
 
 export interface VenueFilters {
+  area?: string
   category?: string
   price_range?: string
   vibe?: string
@@ -26,6 +35,7 @@ export function useVenueDetailQuery(slug: string) {
 
 export function useSubscribeMutation() {
   return useMutation({
-    mutationFn: (whatsappNumber: string) => subscribeWhatsApp(whatsappNumber),
+    mutationFn: (payload: string | SubscribePayload) =>
+      typeof payload === 'string' ? subscribeWhatsApp(payload) : subscribeUser(payload),
   })
 }

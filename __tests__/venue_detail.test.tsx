@@ -27,11 +27,13 @@ const mockVenueDetail: api.GeoJSONFeature = {
     id: 101,
     slug: 'horeya-bar',
     name: 'El Horeya Pub & Cafe',
-    description: 'Iconic 1930s high-ceilinged Downtown institution with cold beers.',
+    area: 'downtown',
+    area_name: 'Downtown Cairo',
+    description: 'Classic 1930s Downtown beer hall with cold beers.',
     address: '12 El-Horeya Street, Downtown Cairo',
     working_hours: '12:00 PM - 2:00 AM',
     price_range: '$',
-    vibe_description: 'High ceilings & vintage atmosphere',
+    vibe_description: 'High ceilings and old-school vibe',
     photo_url: 'https://example.com/horeya.jpg',
     google_maps_url: 'https://maps.google.com/?q=place_id:101',
     category_slug: 'historic-pub',
@@ -60,7 +62,7 @@ describe('Venue Detail Page Component Integration', () => {
     vi.restoreAllMocks()
   })
 
-  it('renders venue detail page with full metadata, title, vibes, address and directions link', async () => {
+  it('renders bar detail page with full info, title, vibes, address and directions link', async () => {
     vi.spyOn(api, 'fetchVenueBySlug').mockResolvedValue(mockVenueDetail)
 
     renderWithQueryClient(<VenueDetailPage />)
@@ -69,23 +71,23 @@ describe('Venue Detail Page Component Integration', () => {
       expect(screen.getByRole('heading', { name: 'El Horeya Pub & Cafe' })).toBeInTheDocument()
     })
 
-    expect(screen.getByText('Iconic 1930s high-ceilinged Downtown institution with cold beers.')).toBeInTheDocument()
+    expect(screen.getByText('Classic 1930s Downtown beer hall with cold beers.')).toBeInTheDocument()
     expect(screen.getByText('12 El-Horeya Street, Downtown Cairo')).toBeInTheDocument()
     expect(screen.getAllByText('Historic Pub')[0]).toBeInTheDocument()
-    expect(screen.getByText('"High ceilings & vintage atmosphere"')).toBeInTheDocument()
+    expect(screen.getByText('"High ceilings and old-school vibe"')).toBeInTheDocument()
 
     const directionsLinks = screen.getAllByRole('link', { name: /directions|google maps/i })
     expect(directionsLinks.length).toBeGreaterThan(0)
     expect(directionsLinks[0]).toHaveAttribute('href', 'https://maps.google.com/?q=place_id:101')
   })
 
-  it('displays not found message when venue slug does not exist', async () => {
+  it('displays not found message when bar slug does not exist', async () => {
     vi.spyOn(api, 'fetchVenueBySlug').mockResolvedValue(null)
 
     renderWithQueryClient(<VenueDetailPage />)
 
     await waitFor(() => {
-      expect(screen.getByText(/Establishment Not Found/i)).toBeInTheDocument()
+      expect(screen.getByText(/Bar Not Found/i)).toBeInTheDocument()
     })
   })
 })

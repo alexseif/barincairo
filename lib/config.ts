@@ -9,8 +9,7 @@ const getEnvVar = (key: string, fallback: string = ''): string => {
 }
 
 export const CONTACT_CONFIG = {
-  WHATSAPP_NUMBER: getEnvVar('NEXT_PUBLIC_WHATSAPP_NUMBER', getEnvVar('VITE_WHATSAPP_NUMBER', '')),
-  CONTACT_EMAIL: getEnvVar('NEXT_PUBLIC_CONTACT_EMAIL', getEnvVar('VITE_CONTACT_EMAIL', 'hello@barincairo.com')),
-  DEFAULT_WA_MESSAGE: 'Hey! I am on barincairo.com and would love to organize a curated bar crawl!',
+  WHATSAPP_NUMBER: getEnvVar('NEXT_PUBLIC_WHATSAPP_NUMBER', getEnvVar('VITE_WHATSAPP_NUMBER', '+201004006332')),
+  CONTACT_EMAIL: getEnvVar('NEXT_PUBLIC_CONTACT_EMAIL', getEnvVar('VITE_CONTACT_EMAIL', 'alex.seif@gmail.com')),
+  DEFAULT_WA_MESSAGE: 'Hey! I am on barincairo.com and would love to join or plan a Cairo bar hop!',
 }
-

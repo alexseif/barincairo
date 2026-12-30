@@ -1,12 +1,12 @@
 {
   "name": "barincairo",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "sync-schema": "PYTHONPATH=backend backend/venv/bin/python backend/scripts/export_openapi.py > openapi.json",
+    "sync-schema": "php backend/bin/console app:export-openapi > openapi.json",
     "lint": "eslint .",
     "test": "npm run sync-schema && vitest run"
   },

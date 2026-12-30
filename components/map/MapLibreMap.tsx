@@ -9,15 +9,35 @@ interface MapProps {
   venues: GeoJSONFeatureCollection;
   selectedVenue: GeoJSONFeature | null;
   onSelectVenue: (venue: GeoJSONFeature | null) => void;
+  activeArea?: string;
 }
 
-const DOWNTOWN_CAIRO_CENTER: [number, number] = [31.2389, 30.0444];
+const AREA_VIEWS: Record<string, { center: [number, number]; zoom: number; label: string }> = {
+  all: { center: [31.2245, 30.0495], zoom: 12.8, label: "Downtown · Zamalek · Dokki" },
+  downtown: { center: [31.2395, 30.0472], zoom: 14.3, label: "Downtown Cairo" },
+  zamalek: { center: [31.2212, 30.0612], zoom: 14.1, label: "Zamalek" },
+  dokki: { center: [31.2098, 30.0435], zoom: 13.7, label: "Dokki" },
+};
 
-export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: MapProps) {
+export default function MapLibreMap({
+  venues,
+  selectedVenue,
+  onSelectVenue,
+  activeArea = "all",
+}: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMapInstance | null>(null);
   const markersRef = useRef<MapLibreMarker[]>([]);
   const [mapLoaded, setMapLoaded] = useState(false);
+
+  const areaView = AREA_VIEWS[activeArea] || AREA_VIEWS.all;
+  const initialViewRef = useRef({
+    center:
+      venues.features.length === 1
+        ? venues.features[0].geometry.coordinates
+        : areaView.center,
+    zoom: venues.features.length === 1 ? 15.2 : areaView.zoom,
+  });
 
   useEffect(() => {
     if (!mapContainer.current || mapRef.current) return;
@@ -31,11 +51,13 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
 
         if (!isMounted || !mapContainer.current) return;
 
+        const { center: initialCenter, zoom: initialZoom } = initialViewRef.current;
+
         const map = new maplibre.Map({
           container: mapContainer.current,
           style: {
             version: 8,
-            name: "Khedivial Vintage Cairo",
+            name: "Cairo Bar Map",
             sources: {
               "osm-tiles": {
                 type: "raster",
@@ -52,15 +74,15 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
                 minzoom: 0,
                 maxzoom: 19,
                 paint: {
-                  "raster-opacity": 0.45,
-                  "raster-contrast": 0.15,
-                  "raster-saturation": -0.75,
+                  "raster-opacity": 0.55,
+                  "raster-contrast": 0.12,
+                  "raster-saturation": -0.65,
                 },
               },
             ],
           },
-          center: DOWNTOWN_CAIRO_CENTER,
-          zoom: 14.5,
+          center: initialCenter,
+          zoom: initialZoom,
           pitch: 0,
         });
 
@@ -75,7 +97,7 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
           setMapLoaded(true);
         });
       } catch (err) {
-        console.warn("WebGL MapLibre init fallback mode active:", err);
+        console.warn("Map fallback mode active:", err);
       }
     }
 
@@ -90,6 +112,25 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
     };
   }, []);
 
+  // Fly smoothly when user switches neighborhood filter
+  useEffect(() => {
+    if (!mapLoaded || !mapRef.current || venues.features.length === 1) return;
+    const view = AREA_VIEWS[activeArea] || AREA_VIEWS.all;
+    mapRef.current.flyTo({ center: view.center, zoom: view.zoom, duration: 750 });
+  }, [activeArea, mapLoaded, venues.features.length]);
+
+  // Close tooltip with Escape key
+  useEffect(() => {
+    if (!selectedVenue) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onSelectVenue(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedVenue, onSelectVenue]);
+
   // Sync Markers on Map loaded or venues update
   useEffect(() => {
     if (!mapLoaded || !mapRef.current) return;
@@ -101,26 +142,26 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
       const maplibre = await import("maplibre-gl");
       if (!isMounted) return;
 
-      // Clear existing markers
       markersRef.current.forEach((m) => m.remove());
       markersRef.current = [];
 
-      // Add markers dynamically
       venues.features.forEach((feature) => {
         const [lng, lat] = feature.geometry.coordinates;
 
-        const el = document.createElement("div");
-        el.className = "group relative cursor-pointer focus:outline-none";
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "group relative cursor-pointer bg-transparent border-0 p-0 focus:outline-none";
         el.style.width = "44px";
         el.style.height = "44px";
         el.style.display = "flex";
         el.style.alignItems = "center";
         el.style.justifyContent = "center";
+        el.setAttribute("aria-label", `Show ${feature.properties.name} on the map`);
 
         const isSelected = selectedVenue?.properties.id === feature.properties.id;
 
         el.innerHTML = `
-          <div class="relative flex items-center justify-center transition-transform duration-200 group-hover:scale-125 ${
+          <span class="relative flex items-center justify-center transition-transform duration-200 group-hover:scale-125 ${
             isSelected ? "scale-125 z-20" : "z-10"
           }">
             <span class="block size-6 rounded-full border-2 border-[#ede7d8] ${
@@ -130,13 +171,13 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
             }">
               <span class="absolute inset-1 rounded-full border border-[#ede7d8]/60"></span>
             </span>
-          </div>
+          </span>
         `;
 
         el.addEventListener("click", (e) => {
           e.stopPropagation();
           onSelectVenue(feature);
-          map.flyTo({ center: [lng, lat], zoom: 15.5, duration: 1000 });
+          map.flyTo({ center: [lng, lat], zoom: 15.2, duration: 800 });
         });
 
         const marker = new maplibre.Marker({ element: el })
@@ -154,16 +195,15 @@ export default function MapLibreMap({ venues, selectedVenue, onSelectVenue }: Ma
   }, [mapLoaded, venues, selectedVenue, onSelectVenue]);
 
   return (
-    <div className="relative aspect-[1.1/1] overflow-hidden border border-primary/20 bg-[#d1c5a8] sm:aspect-[1.8/1] lg:aspect-[2.2/1]">
-      <div ref={mapContainer} className="h-full w-full" />
-      <span className="pointer-events-none absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.2em] text-primary/80 bg-background/80 px-2 py-1 border border-primary/20">
-        Downtown Cairo
+    <div className="relative h-[400px] sm:h-[480px] lg:h-[540px] w-full overflow-hidden border border-primary/20 bg-[#d1c5a8]">
+      <div ref={mapContainer} className="h-full w-full" aria-label="Interactive map of bars in Cairo" />
+      <span className="pointer-events-none absolute left-3 top-3 z-10 font-mono text-[10px] uppercase tracking-[0.18em] text-primary bg-background/90 px-2.5 py-1 border border-primary/20">
+        {areaView.label}
       </span>
-      <span className="pointer-events-none absolute top-4 right-4 z-10 font-serif text-lg italic text-primary/80 bg-background/80 px-2 py-0.5 border border-primary/20">
+      <span className="pointer-events-none absolute top-3 right-3 z-10 font-serif text-lg italic text-primary bg-background/90 px-2.5 py-0.5 border border-primary/20" lang="ar" dir="rtl">
         القاهرة
       </span>
 
-      {/* Render Selected Venue Tooltip Card (Option A) */}
       {selectedVenue && (
         <VenueTooltipCard venue={selectedVenue} onClose={() => onSelectVenue(null)} />
       )}

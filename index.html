@@ -3,20 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>barincairo.com - The Downtown Cairo Bar Guide (Wust El Balad)</title>
-    <meta name="description" content="A curated guide to historic bars, rooftop lounges, backroom spots, and after-hours institutions in Downtown Cairo (Wust El Balad), Egypt." />
-    <meta name="keywords" content="bar in cairo, bars in cairo, wust el balad nightlife, downtown cairo bars, rooftop bar cairo, cairo jazz club" />
-    
+    <title>barincairo.com - Simple Map of Bars in Cairo (Downtown, Zamalek &amp; Dokki)</title>
+    <meta
+      name="description"
+      content="A simple, friendly map of the best bars, old pubs, rooftops, and late-night hangouts in Downtown Cairo, Zamalek, and Dokki. Filter by vibe or budget, or join a bar hop."
+    />
+    <meta
+      name="keywords"
+      content="bar in cairo, bars in cairo, cairo bar map, downtown cairo bars, zamalek bars, dokki bars, rooftop bar cairo, baladi bar cairo, cairo bar hop"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#24332d" />
+    <link rel="canonical" href="https://barincairo.com/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
     <!-- Open Graph -->
-    <meta property="og:title" content="barincairo.com - Downtown Cairo Bar Guide" />
-    <meta property="og:description" content="A living guide to the historic establishments, rooftops, and backroom lounges of Downtown Cairo." />
-    <meta property="og:url" content="https://barincairo.com" />
+    <meta property="og:site_name" content="barincairo.com" />
+    <meta property="og:title" content="barincairo.com - Simple Map of Bars in Cairo" />
+    <meta
+      property="og:description"
+      content="Find great bars, classic pubs, and rooftop hangouts across Downtown Cairo, Zamalek, and Dokki on one simple map."
+    />
+    <meta property="og:url" content="https://barincairo.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="barincairo.com - Simple Map of Bars in Cairo" />
+    <meta
+      name="twitter:description"
+      content="Explore bars, old pubs, rooftops, and lounges across Downtown Cairo, Zamalek, and Dokki."
+    />
 
     <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Base Structured Data (WebSite + FAQPage for SEO & AI Search) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "barincairo.com",
+            "url": "https://barincairo.com/",
+            "description": "A simple map and plain-English guide to bars, pubs, rooftops, and lounges in Downtown Cairo, Zamalek, and Dokki.",
+            "inLanguage": "en",
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://barincairo.com/venues?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Which neighborhoods are best for bars in Cairo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Downtown Cairo (Wust El Balad) is best for old-school pubs and hidden rooftops, Zamalek is great for leafy island bars and Nile views, and Dokki is home to live music clubs and classic hotel lounges."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is a baladi bar in Cairo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "A baladi bar is a laid-back local Egyptian pub with simple tables, cold Stella or Sakara beer, salty snacks like lupin beans, and budget-friendly prices."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I join or request a bar hop in Cairo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. You can fill out the short bar hop form on barincairo.com or send a WhatsApp message to plan a relaxed 4-stop bar walk for small groups of up to 6 to 8 people."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much do drinks cost at bars in Cairo?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Budget local pubs ($) serve cold local beer for a few dollars, mid-range bistros and rooftops ($$) offer wine and cocktails at moderate prices, and upscale Nile lounges or hotel bars ($$$) charge international hotel prices."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="antialiased">
     <div id="root"></div>

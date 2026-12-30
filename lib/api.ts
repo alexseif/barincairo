@@ -2,6 +2,8 @@ export interface VenueProperties {
   id: number
   slug: string
   name: string
+  area?: string
+  area_name?: string
   description?: string
   address: string
   price_range: string
@@ -9,6 +11,8 @@ export interface VenueProperties {
   vibe_description?: string
   photo_url?: string
   google_maps_url?: string
+  phone?: string
+  instagram_url?: string
   category_slug: string
   category_name: string
   vibes: string[]
@@ -75,7 +79,17 @@ export function getVenueAddress(props?: VenueProperties | null): string {
   return props.address || props.address_en || ''
 }
 
+export function getVenueAreaLabel(props?: VenueProperties | null): string {
+  if (!props) return 'Cairo'
+  if (props.area_name) return props.area_name
+  if (props.area === 'downtown') return 'Downtown Cairo'
+  if (props.area === 'zamalek') return 'Zamalek'
+  if (props.area === 'dokki') return 'Dokki'
+  return 'Cairo'
+}
+
 export async function fetchVenuesGeoJSON(params?: {
+  area?: string
   category?: string
   price_range?: string
   vibe?: string
@@ -83,6 +97,7 @@ export async function fetchVenuesGeoJSON(params?: {
   try {
     const baseUrl = getApiBaseUrl()
     const url = new URL('/api/v1/venues', baseUrl.startsWith('http') ? baseUrl : window.location.origin)
+    if (params?.area) url.searchParams.set('area', params.area)
     if (params?.category) url.searchParams.set('category', params.category)
     if (params?.price_range) url.searchParams.set('price_range', params.price_range)
     if (params?.vibe) url.searchParams.set('vibe', params.vibe)
@@ -92,7 +107,6 @@ export async function fetchVenuesGeoJSON(params?: {
     const data: GeoJSONFeatureCollection = await res.json()
     return data
   } catch {
-    // Return empty feature collection so frontend consumes Python API as source of truth
     return { type: 'FeatureCollection', features: [] }
   }
 }
@@ -114,6 +128,10 @@ export interface SubscribePayload {
   name?: string
   whatsapp_number?: string
   email?: string
+  bar_hop_interest?: boolean
+  preferred_area?: string
+  group_size?: string
+  message?: string
   source?: string
 }
 
