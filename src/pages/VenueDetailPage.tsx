@@ -51,7 +51,11 @@ export default function VenueDetailPage() {
           name: title,
           description: description || `${title} in ${areaLabel}, Cairo.`,
           url: `https://barincairo.com/venue/${props.slug}`,
-          image: props.photo_url || undefined,
+          image: props.photo_url
+            ? props.photo_url.startsWith("http")
+              ? props.photo_url
+              : `https://barincairo.com${props.photo_url.startsWith("/") ? props.photo_url : `/${props.photo_url}`}`
+            : undefined,
           priceRange: props.price_range,
           telephone: props.phone || undefined,
           sameAs: props.instagram_url ? [props.instagram_url] : undefined,

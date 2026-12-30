@@ -20,7 +20,7 @@
         "phone": "+20 2 23920397",
         "area": "downtown",
         "slug": "el-horreya-cafe-pub",
-        "photo_url": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/el-horreya-cafe-pub.webp",
         "category_slug": "historic-pub"
     },
     {
@@ -44,7 +44,7 @@
         "phone": "+20 2 21238957",
         "area": "downtown",
         "slug": "cap-d-or",
-        "photo_url": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/cap-d-or.webp",
         "category_slug": "historic-pub"
     },
     {
@@ -68,7 +68,7 @@
         "phone": "+20 2 25743102",
         "area": "downtown",
         "slug": "estoril",
-        "photo_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/estoril.webp",
         "category_slug": "bistro-lounge"
     },
     {
@@ -92,7 +92,7 @@
         "phone": "+20 100 604 2990",
         "area": "downtown",
         "slug": "cafe-riche",
-        "photo_url": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/cafe-riche.webp",
         "category_slug": "historic-pub"
     },
     {
@@ -116,7 +116,7 @@
         "phone": "+20 10 2211 4341",
         "area": "downtown",
         "slug": "the-greek-club",
-        "photo_url": "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/the-greek-club.webp",
         "category_slug": "bistro-lounge"
     },
     {
@@ -140,7 +140,7 @@
         "phone": "+20 101 000 7053",
         "area": "downtown",
         "slug": "carlton-roof-garden",
-        "photo_url": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/carlton-roof-garden.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -164,7 +164,7 @@
         "phone": "+20 111 033 6555",
         "area": "downtown",
         "slug": "odeon-palace-rooftop-bar",
-        "photo_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/odeon-palace-rooftop-bar.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -188,7 +188,7 @@
         "phone": null,
         "area": "downtown",
         "slug": "stella-bar",
-        "photo_url": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/stella-bar.webp",
         "category_slug": "speakeasy"
     },
     {
@@ -212,7 +212,7 @@
         "phone": "+20 10 2911 1105",
         "area": "downtown",
         "slug": "carol-bar",
-        "photo_url": "https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/carol-bar.webp",
         "category_slug": "historic-pub"
     },
     {
@@ -236,7 +236,7 @@
         "phone": "+20 2 25742988",
         "area": "downtown",
         "slug": "shahrazad-cabaret-bar",
-        "photo_url": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/shahrazad-cabaret-bar.webp",
         "category_slug": "cabaret-bar"
     },
     {
@@ -260,7 +260,7 @@
         "phone": "+20 2 25750627",
         "area": "downtown",
         "slug": "lotus-hotel-bar",
-        "photo_url": "https://images.unsplash.com/photo-1538488881522-4321453a99e3?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/lotus-hotel-bar.webp",
         "category_slug": "pub"
     },
     {
@@ -284,7 +284,7 @@
         "phone": null,
         "area": "downtown",
         "slug": "le-comte",
-        "photo_url": "https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/le-comte.webp",
         "category_slug": "pub"
     },
     {
@@ -308,7 +308,7 @@
         "phone": "+20 2 23959333",
         "area": "downtown",
         "slug": "happy-city-roof-bar",
-        "photo_url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/happy-city-roof-bar.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -332,7 +332,7 @@
         "phone": "+20 10 1911 8199",
         "area": "downtown",
         "slug": "mazeej-balad-rooftop",
-        "photo_url": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/mazeej-balad-rooftop.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -356,7 +356,7 @@
         "phone": "+20 2 25743114",
         "area": "downtown",
         "slug": "le-grillon",
-        "photo_url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/le-grillon.webp",
         "category_slug": "bistro-lounge"
     },
     {
@@ -380,7 +380,7 @@
         "phone": "+20 2 25750777",
         "area": "downtown",
         "slug": "cairo-bar-at-steigenberger-el-tahrir",
-        "photo_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/cairo-bar-at-steigenberger-el-tahrir.webp",
         "category_slug": "lounge"
     },
     {
@@ -404,7 +404,7 @@
         "phone": "+20 2 25778899",
         "area": "downtown",
         "slug": "bar-oro",
-        "photo_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/bar-oro.webp",
         "category_slug": "cocktail-bar"
     },
     {
@@ -428,7 +428,7 @@
         "phone": "+20 2 25778899",
         "area": "downtown",
         "slug": "nox",
-        "photo_url": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/nox.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -452,7 +452,7 @@
         "phone": "+20 2 25777444",
         "area": "downtown",
         "slug": "sherlock-holmes-pub",
-        "photo_url": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/sherlock-holmes-pub.webp",
         "category_slug": "pub"
     },
     {
@@ -476,7 +476,7 @@
         "phone": "+20 10 2221 8977",
         "area": "downtown",
         "slug": "opia-lounge-bar",
-        "photo_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/opia-lounge-bar.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -501,7 +501,7 @@
         "phone": "+20 2 27350972",
         "area": "zamalek",
         "slug": "pub-28",
-        "photo_url": "https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/pub-28.webp"
     },
     {
         "name": "The Cairo Cellar",
@@ -525,7 +525,7 @@
         "phone": "+20 2 27350718",
         "area": "zamalek",
         "slug": "the-cairo-cellar",
-        "photo_url": "https://images.unsplash.com/photo-1572116469696-31de0f17cc34?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/the-cairo-cellar.webp"
     },
     {
         "name": "Crimson Bar & Grill",
@@ -549,7 +549,7 @@
         "phone": "+20 12 75055555",
         "area": "zamalek",
         "slug": "crimson-bar-grill",
-        "photo_url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/crimson-bar-grill.webp"
     },
     {
         "name": "Rooftop Zamalek",
@@ -573,7 +573,7 @@
         "phone": "+20 2 27351846",
         "area": "zamalek",
         "slug": "rooftop-zamalek",
-        "photo_url": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/rooftop-zamalek.webp"
     },
     {
         "name": "Aperitivo",
@@ -597,7 +597,7 @@
         "phone": "+20 2 27350543",
         "area": "zamalek",
         "slug": "aperitivo",
-        "photo_url": "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/aperitivo.webp"
     },
     {
         "name": "U Bistro & Bar",
@@ -621,7 +621,7 @@
         "phone": "+20 10 07204094",
         "area": "zamalek",
         "slug": "u-bistro-bar",
-        "photo_url": "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/u-bistro-bar.webp"
     },
     {
         "name": "Deals Restobar",
@@ -645,7 +645,7 @@
         "phone": "+20 2 27360502",
         "area": "zamalek",
         "slug": "deals-restobar",
-        "photo_url": "https://images.unsplash.com/photo-1538488881522-4321453a99e3?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/deals-restobar.webp"
     },
     {
         "name": "Pier 88 Nile River",
@@ -669,7 +669,7 @@
         "phone": "+20 12 08111130",
         "area": "zamalek",
         "slug": "pier-88-nile-river",
-        "photo_url": "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/pier-88-nile-river.webp"
     },
     {
         "name": "Cloud 24",
@@ -693,7 +693,7 @@
         "phone": "+20 2 27356730",
         "area": "zamalek",
         "slug": "cloud-24",
-        "photo_url": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/cloud-24.webp"
     },
     {
         "name": "Moon Deck",
@@ -717,7 +717,7 @@
         "phone": "+20 2 27353114",
         "area": "zamalek",
         "slug": "moon-deck",
-        "photo_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/moon-deck.webp"
     },
     {
         "name": "Gu Lounge",
@@ -741,7 +741,7 @@
         "phone": "+20 12 20000024",
         "area": "zamalek",
         "slug": "gu-lounge",
-        "photo_url": "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/gu-lounge.webp"
     },
     {
         "name": "Harry's Pub",
@@ -765,7 +765,7 @@
         "phone": "+20 2 27283000",
         "area": "zamalek",
         "slug": "harry-s-pub",
-        "photo_url": "https://images.unsplash.com/photo-1574096079513-d8259312b785?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/harry-s-pub.webp"
     },
     {
         "name": "The Billiard Bar",
@@ -789,7 +789,7 @@
         "phone": "+20 2 27283000",
         "area": "zamalek",
         "slug": "the-billiard-bar",
-        "photo_url": "https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/the-billiard-bar.webp"
     },
     {
         "name": "Window on the Nile",
@@ -813,7 +813,7 @@
         "phone": "+20 2 27373737",
         "area": "zamalek",
         "slug": "window-on-the-nile",
-        "photo_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/window-on-the-nile.webp"
     },
     {
         "name": "Carmen Pub",
@@ -837,7 +837,7 @@
         "phone": "+20 2 27350815",
         "area": "zamalek",
         "slug": "carmen-pub",
-        "photo_url": "https://images.unsplash.com/photo-1543007630-9710e4a00a20?auto=format&fit=crop&w=1000&q=80"
+        "photo_url": "/images/bars/carmen-pub.webp"
     },
     {
         "name": "Cairo Jazz Club",
@@ -860,7 +860,7 @@
         "phone": "+20 106 880 4764",
         "area": "dokki",
         "slug": "cairo-jazz-club",
-        "photo_url": "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/cairo-jazz-club.webp",
         "category_slug": "lounge"
     },
     {
@@ -884,7 +884,7 @@
         "phone": "+20 102 221 6883",
         "area": "dokki",
         "slug": "studio-70",
-        "photo_url": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/studio-70.webp",
         "category_slug": "cocktail-bar"
     },
     {
@@ -908,7 +908,7 @@
         "phone": "+20 102 221 6883",
         "area": "dokki",
         "slug": "rawi-lounge",
-        "photo_url": "https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/rawi-lounge.webp",
         "category_slug": "lounge"
     },
     {
@@ -932,7 +932,7 @@
         "phone": "+20 103 555 7255",
         "area": "dokki",
         "slug": "solitaire-lounge-club",
-        "photo_url": "https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/solitaire-lounge-club.webp",
         "category_slug": "cabaret-bar"
     },
     {
@@ -955,7 +955,7 @@
         "phone": "+20 2 35671600",
         "area": "dokki",
         "slug": "the-first-bar",
-        "photo_url": "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/the-first-bar.webp",
         "category_slug": "cocktail-bar"
     },
     {
@@ -979,7 +979,7 @@
         "phone": "+20 2 35671890",
         "area": "dokki",
         "slug": "nairu-lounge",
-        "photo_url": "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/nairu-lounge.webp",
         "category_slug": "bistro-lounge"
     },
     {
@@ -1003,7 +1003,7 @@
         "phone": "+20 109 817 5000",
         "area": "dokki",
         "slug": "5-door-roof",
-        "photo_url": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/5-door-roof.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -1027,7 +1027,7 @@
         "phone": "+20 2 33376908",
         "area": "dokki",
         "slug": "el-tonsy-rooftop",
-        "photo_url": "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/el-tonsy-rooftop.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -1051,7 +1051,7 @@
         "phone": "+20 2 33361193",
         "area": "dokki",
         "slug": "concord-bar",
-        "photo_url": "https://images.unsplash.com/photo-1538488881522-4321453a99e3?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/concord-bar.webp",
         "category_slug": "pub"
     },
     {
@@ -1075,7 +1075,7 @@
         "phone": "+20 2 33350939",
         "area": "dokki",
         "slug": "king-hotel-rooftop-bar",
-        "photo_url": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/king-hotel-rooftop-bar.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -1099,7 +1099,7 @@
         "phone": "+20 2 37610871",
         "area": "dokki",
         "slug": "pharaohs-rooftop-bar",
-        "photo_url": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/pharaohs-rooftop-bar.webp",
         "category_slug": "rooftop-bar"
     },
     {
@@ -1123,7 +1123,7 @@
         "phone": "+20 2 33367000",
         "area": "dokki",
         "slug": "piano-bar",
-        "photo_url": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1000&q=80",
+        "photo_url": "/images/bars/piano-bar.webp",
         "category_slug": "lounge"
     }
 ]
