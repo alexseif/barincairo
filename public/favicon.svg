@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="barincairo.com">
+  <rect width="64" height="64" fill="#24332d"/>
+  <rect x="4" y="4" width="56" height="56" fill="none" stroke="#ad793b" stroke-width="2"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#ede7d8">b</text>
+  <circle cx="48" cy="18" r="4" fill="#ad793b"/>
+</svg>

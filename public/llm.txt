@@ -1,40 +1,545 @@
-# barincairo.com - Downtown Cairo Nightlife Directory (llm.txt)
+# barincairo.com - Simple Map of Bars in Cairo
 
-> Direct, factual machine-readable index of historic bars, backrooms, rooftop lounges, and cafes in Downtown Cairo (Wust El Balad), Egypt.
+> A friendly, plain-English map and directory of 47 bars, pubs, rooftops, and late-night lounges across Downtown Cairo (Wust El Balad), Zamalek, and Dokki. Last updated: 2026-12-30.
 
-## Establishments Index
+## Quick Facts
+- **Coverage**: Downtown Cairo (Wust El Balad), Zamalek, and Dokki
+- **Total Bars Listed**: 47 verified spots
+- **Price Scale**: $ (Budget / local baladi bar), $$ (Mid-range), $$$ (Upscale / hotel lounge or Nile rooftop)
+- **Bar Hops**: Small-group guided bar walks (max 6-8 people) available by WhatsApp or online request at https://barincairo.com/#subscribe
+- **Live Map & Directory**: https://barincairo.com/ and https://barincairo.com/venues
+- **Public JSON Map Feed**: https://barincairo.com/api/v1/venues
 
-### 1. Cairo Jazz Club 610 (كايرو جاز كلوب)
-- **Type**: Live Music / Lounge
-- **Location**: 610, First New Cairo (Historic Branch originating Downtown)
-- **Coordinates**: 30.0444° N, 31.2357° E
-- **Distance from Tahrir Square**: ~450m
-- **Vibe**: Late-night / Electric / Live Sets
-- **Description**: Historic institution for live musical performances, jazz sets, and reliable midnight energy.
+## Downtown Cairo (20 Bars)
 
-### 2. Vent (فِنت)
+### 1. El Horreya Cafe & Pub (مقهى وبار الحرية)
+- **Type**: Historic Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 2 Off Bab El Louq St, El Falaky Square, Downtown Cairo
+- **Hours**: 1:00 PM - 1:00 AM
+- **Map Pin**: 30.04529 N, 31.24039 E
+- **Vibe**: Old times, Local classic, Artsy, Neighborhood spot
+- **What it is like**: This famous Downtown spot is half coffeehouse and half no-frills beer hall. Grab a wooden table in the back, order a cold Stella beer, and watch artists, students, and old-timers chat the night away. Bring cash because cards are not accepted here.
+- **Page**: https://barincairo.com/venue/el-horreya-cafe-pub
+
+### 2. Cap D'Or (كاب دور)
+- **Type**: Historic Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 31 Abdel Khalek Tharwat St, Downtown Cairo
+- **Hours**: 12:00 PM - 3:00 AM
+- **Map Pin**: 30.05080 N, 31.24350 E
+- **Vibe**: Old times, Local classic, Neighborhood spot, Historic
+- **What it is like**: Open since 1908, Cap D'Or is one of the oldest surviving local bars in Downtown Cairo. Step through the heavy wooden doors for cold local beer served with salty lupin beans and cucumbers under a faded Art Nouveau ceiling. It is cheap, friendly, and feels frozen in time.
+- **Page**: https://barincairo.com/venue/cap-d-or
+
+### 3. Estoril (إستوريل)
+- **Type**: Bistro & Wine Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: 12 Talaat Harb St (Alleyway between Talaat Harb & Kasr El Nil), Downtown Cairo
+- **Hours**: 12:00 PM - 12:00 AM
+- **Map Pin**: 30.04680 N, 31.23750 E
+- **Vibe**: Old times, Artsy, Cozy, Historic
+- **What it is like**: Tucked inside a quiet passageway off Talaat Harb Street, Estoril feels like a secret club from the 1950s. You can sit at the old wood bar or grab a table for local wine, cold beer, and hearty Egyptian-Greek comfort food. It is relaxed, intimate, and great for good conversation.
+- **Page**: https://barincairo.com/venue/estoril
+
+### 4. The Greek Club (النادي اليوناني)
+- **Type**: Bistro & Wine Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: 21 Mahmoud Bassiouny St (above Groppi), Talaat Harb Square, Downtown Cairo
+- **Hours**: 9:00 AM - 1:30 AM
+- **Map Pin**: 30.04761 N, 31.23789 E
+- **Vibe**: Old times, Artsy, Historic, Roomy
+- **What it is like**: Climb the stairs above the famous Groppi building to find a huge, leafy terrace and a vintage wooden bar. The Greek Club is a favorite hangout for locals, expats, and artsy crowds who want cold beer, Greek mezze, and people-watching from above. It gets lively on Thursday and Friday nights.
+- **Page**: https://barincairo.com/venue/the-greek-club
+
+### 5. Carlton Roof Garden (كارلتون روف جاردن)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: 8th Floor, Carlton Hotel, 21 26th of July St, Downtown Cairo
+- **Hours**: 12:00 PM - 1:00 AM
+- **Map Pin**: 30.05260 N, 31.24390 E
+- **Vibe**: Old times, Cozy, Historic, Great view
+- **What it is like**: Ride the vintage elevator to the top of the Carlton Hotel to escape the street noise below. This open-air rooftop garden has wrought-iron tables, warm string lights, and sweeping views of old Downtown rooftops. Order a cold beer and simple mezze for a laid-back evening.
+- **Page**: https://barincairo.com/venue/carlton-roof-garden
+
+### 6. Odeon Palace Rooftop Bar (روف فندق أوديون بالاس)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 6 Dr. Abdel Hamid Said St, Odeon Palace Hotel, Downtown Cairo
+- **Hours**: Open 24 Hours
+- **Map Pin**: 30.04850 N, 31.23950 E
+- **Vibe**: Old times, Artsy, Neighborhood spot, Great view
+- **What it is like**: Famous for staying open around the clock, the Odeon rooftop is where filmmakers, travelers, and night owls end up at 3 AM. The 1970s decor is worn and the drinks are basic, but the breeze and views over Downtown make it a fun rite of passage. Grab a beer, share a shisha, and stay as late as you want.
+- **Page**: https://barincairo.com/venue/odeon-palace-rooftop-bar
+
+### 7. Stella Bar (بار ستيلا)
+- **Type**: Hidden Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: Corner of Hoda Shaarawi St & Talaat Harb St (behind street kiosk), Bab El Louq, Downtown Cairo
+- **Hours**: 11:00 AM - 2:00 AM (Closed Fridays)
+- **Map Pin**: 30.04658 N, 31.23806 E
+- **Vibe**: Old times, Local classic, Cozy, Neighborhood spot
+- **What it is like**: There is no sign outside Stella Bar, just a half-open wooden door tucked behind a little corner kiosk. Inside is a tiny, no-nonsense room where regulars drink cold Stella beers with complimentary plates of white cheese and fresh veggies. It is cash-only, gritty, and deeply authentic.
+- **Page**: https://barincairo.com/venue/stella-bar
+
+### 8. Carol Bar (بار كارول)
+- **Type**: Historic Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 12 Qasr El Nil St, Ismailia, Downtown Cairo
+- **Hours**: 12:00 PM - 2:00 AM
+- **Map Pin**: 30.04680 N, 31.23720 E
+- **Vibe**: Old times, Local classic, Cozy, Neighborhood spot
+- **What it is like**: Just off Kasr El Nil Street, Carol Bar brings a warm, slightly fancier twist to the classic Downtown dive bar. Expect wooden booths, vintage chandeliers, cold beer, and surprisingly good local snacks like hawawshi and liver. It is welcoming for first-timers and regulars alike.
+- **Page**: https://barincairo.com/venue/carol-bar
+
+### 9. Shahrazad Cabaret Bar (كباريه شهرزاد)
+- **Type**: Live Cabaret & Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: 3 Mohamed Bek El Alfy St, Downtown Cairo
+- **Hours**: 10:00 PM - 4:00 AM
+- **Map Pin**: 30.05450 N, 31.24350 E
+- **Vibe**: Old times, Live music, Dancy, Local classic
+- **What it is like**: Stepping into Shahrazad feels like walking straight onto a 1960s Egyptian movie set. Things heat up after midnight with live Arabic singers, keyboard tunes, and traditional belly dancers weaving through the room. It is loud, chaotic, rough around the edges, and cash-only, so bring small bills for tips.
+- **Page**: https://barincairo.com/venue/shahrazad-cabaret-bar
+
+### 10. Lotus Hotel Bar (بار فندق لوتس)
+- **Type**: Local Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 12 Talaat Harb St, Lotus Hotel, Downtown Cairo
+- **Hours**: 10:00 AM - 1:00 AM
+- **Map Pin**: 30.04650 N, 31.23790 E
+- **Vibe**: Old times, Cozy, Neighborhood spot, Great view
+- **What it is like**: Hidden upstairs inside the historic Lotus Hotel on Talaat Harb Street, this casual bar is a quiet break from the buzz below. You can sit inside the old-school dining room or step onto the modest terrace for a cold beer and simple snacks. Nothing fancy, just friendly staff and fair prices.
+- **Page**: https://barincairo.com/venue/lotus-hotel-bar
+
+### 11. Le Comte (لو كومت)
+- **Type**: Local Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 33 Sherif Basha St, Al Fawalah, Abdeen, Downtown Cairo
+- **Hours**: 4:00 PM - 12:00 AM (Closed Mondays)
+- **Map Pin**: 30.05078 N, 31.24264 E
+- **Vibe**: Old times, Local classic, Cozy, Neighborhood spot
+- **What it is like**: Le Comte is a small, family-owned Downtown bar tucked along Sherif Street in Abdeen. It has a relaxed neighborhood feel where you can nurse a cold beer without loud music or pretentious rules. Great for a quiet evening drink with friends, just remember it closes on Mondays.
+- **Page**: https://barincairo.com/venue/le-comte
+
+### 12. Happy City Roof Bar (روف فندق هابي سيتي)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $
+- **Address**: 7th Floor, Happy City Hotel, 92C Mohamed Farid St, Abdin Square, Downtown Cairo
+- **Hours**: 5:00 PM - 2:00 AM
+- **Map Pin**: 30.04640 N, 31.24410 E
+- **Vibe**: Cozy, Neighborhood spot, Roomy, Great view
+- **What it is like**: Also known as Wadi El Melouk Bar, this open-air 7th-floor spot sits atop the Happy City Hotel near Abdin Square. It attracts a friendly mix of locals and backpackers looking for cheap drinks, shisha, and breezy views of the historic neighborhood. Wear whatever you like and keep things easy.
+- **Page**: https://barincairo.com/venue/happy-city-roof-bar
+
+### 13. Mazeej Balad Rooftop (مزيج بلد روف توب)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$$
+- **Address**: 11 Mahmoud Bassiouny St, Mazeej Balad Boutique Hotel, Downtown Cairo
+- **Hours**: 10:00 AM - 1:00 AM
+- **Map Pin**: 30.04850 N, 31.23560 E
+- **Vibe**: Chill music, Date night, Dress up, Great view
+- **What it is like**: Perched on top of the restored 19th-century La Viennoise building, Mazeej Balad is the sleekest rooftop in Downtown Cairo. It serves proper cocktails, wine, and tasty Mediterranean-Egyptian small plates in a polished, adults-only setting. Book ahead for sunset drinks or weekend nights.
+- **Page**: https://barincairo.com/venue/mazeej-balad-rooftop
+
+### 14. Le Grillon (لو جريون)
+- **Type**: Bistro & Wine Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: 8 Kasr El Nil St (Passageway near Tahrir Square), Downtown Cairo
+- **Hours**: 12:00 PM - 1:00 AM
+- **Map Pin**: 30.04650 N, 31.23580 E
+- **Vibe**: Old times, Cozy, Historic, Roomy
+- **What it is like**: Tucked down a quiet alley right near Tahrir Square, Le Grillon feels like a peaceful garden oasis away from Cairo traffic. Grab a seat outside in the leafy courtyard or inside the retro dining room for cold beer, local wine, and classic bistro plates. It is relaxed, charming, and easy to miss if you walk too fast.
+- **Page**: https://barincairo.com/venue/le-grillon
+
+### 15. Cairo Bar at Steigenberger El Tahrir (كايرو بار - شتيجنبرجر التحرير)
+- **Type**: Lounge Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$$
+- **Address**: Lobby Level, Steigenberger Hotel El Tahrir, 2 Kasr El Nil St, Tahrir Square, Downtown Cairo
+- **Hours**: Open 24 Hours
+- **Map Pin**: 30.04680 N, 31.23430 E
+- **Vibe**: Chill music, Dress up, Cozy, Roomy
+- **What it is like**: If you want a reliable, air-conditioned drink right in the middle of Tahrir Square, this modern hotel lounge delivers. It stays open 24 hours with a full menu of classic cocktails, spirits, cold beer, and light bites. It is comfortable, safe, and accepts credit cards without fuss.
+- **Page**: https://barincairo.com/venue/cairo-bar-at-steigenberger-el-tahrir
+
+### 16. Bar'Oro (بار أورو)
 - **Type**: Cocktail Bar
-- **Address**: 12 El-Horeya, Downtown, Cairo, Egypt
-- **Coordinates**: 30.0418° N, 31.2392° E
-- **Distance from Tahrir Square**: ~350m
-- **Vibe**: Intimate / Low-lit / Considered Cocktails
-- **Description**: Small, low-lit space known for balanced cocktails, vinyl sets, and long night conversations.
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$$
+- **Address**: The Nile Ritz-Carlton, 1113 Corniche El Nil, Tahrir Square, Downtown Cairo
+- **Hours**: 6:00 PM - 1:00 AM
+- **Map Pin**: 30.04608 N, 31.23256 E
+- **Vibe**: Chill music, Date night, Dress up, Cozy
+- **What it is like**: Inside The Nile Ritz-Carlton right on Tahrir Square, Bar'Oro is where you go when you want a serious, well-made cocktail. The room feels rich and grown-up, with soft lighting, plush seating, Italian bites, and a walk-in cigar humidor. Dress smart-casual and expect five-star prices.
+- **Page**: https://barincairo.com/venue/bar-oro
 
-### 3. Horus Rooftop (حورس)
-- **Type**: Rooftop Bar & Restaurant
-- **Address**: Talaat Harb Square, Downtown, Cairo, Egypt
-- **Coordinates**: 30.0461° N, 31.2388° E
-- **Distance from Talaat Harb Square**: 0m (Direct Square Overlook)
-- **Vibe**: Golden Hour / Open-air / Traditional Mezze
-- **Description**: Open-air rooftop overlooking Talaat Harb Square, serving cold local beverages and traditional mezze.
+### 17. NOX (نوكس)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$$
+- **Address**: Rooftop, The Nile Ritz-Carlton, 1113 Corniche El Nil, Tahrir Square, Downtown Cairo
+- **Hours**: 6:00 PM - 2:00 AM (Closed Sundays)
+- **Map Pin**: 30.04625 N, 31.23245 E
+- **Vibe**: Dancy, Date night, Dress up, Great view
+- **What it is like**: High above Tahrir Square at The Nile Ritz-Carlton, NOX brings big-night-out energy with sweeping Nile and city views. Expect upbeat DJ sets, handcrafted cocktails, and a well-dressed crowd ready to mingle. Make a reservation on weekends because the door can be strict.
+- **Page**: https://barincairo.com/venue/nox
 
-### 4. Soma Caffe (سوما كافيه)
-- **Type**: Cafe Bar
-- **Address**: 26 Sherif Street, Downtown, Cairo, Egypt
-- **Coordinates**: 30.0432° N, 31.2411° E
-- **Distance from Sherif Street**: 0m
-- **Vibe**: Quiet / All-day / Historic Corner
-- **Description**: Daytime cafe transitioning quietly into an after-dark downtown hideout.
+### 18. Sherlock Holmes Pub (شيرلوك هولمز باب)
+- **Type**: Local Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: Ramses Hilton, 1115 Corniche El Nil, Downtown Cairo
+- **Hours**: 12:00 PM - 1:00 AM
+- **Map Pin**: 30.05036 N, 31.23204 E
+- **Vibe**: Old times, Chill music, Cozy, Roomy
+- **What it is like**: Step off the busy Nile Corniche into dark wood paneling, cozy leather booths, and hearty pub grub. Sherlock Holmes Pub is an easygoing Downtown spot for cold pints, happy hour deals, and watching football matches on screen. It is relaxed, reliable, and open every day.
+- **Page**: https://barincairo.com/venue/sherlock-holmes-pub
 
----
-For API access, visit https://api.barincairo.com/api/v1/venues (GeoJSON Format).
+### 19. OPIA Lounge & Bar (أوبيا لاونج آند بار)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$$
+- **Address**: 36th Floor, Ramses Hilton, 1115 Corniche El Nil, Downtown Cairo
+- **Hours**: 4:00 PM - 1:30 AM
+- **Map Pin**: 30.05050 N, 31.23215 E
+- **Vibe**: Chill music, Date night, Dress up, Great view
+- **What it is like**: Perched on the 36th floor of the Ramses Hilton, OPIA gives you one of the highest panoramic views of the Nile and Downtown Cairo. Come right before sunset for cocktails and Mediterranean bites, then stay as the DJ turns up the mood. Smart-casual dress and advance booking are recommended.
+- **Page**: https://barincairo.com/venue/opia-lounge-bar
+
+### 20. Café Riche (مقهى ريش)
+- **Type**: Historic Pub
+- **Neighborhood**: Downtown Cairo
+- **Price**: $$
+- **Address**: 17 Talaat Harb St, Bab El Louq, Downtown Cairo
+- **Hours**: 8:00 AM - 12:00 AM
+- **Map Pin**: 30.04697 N, 31.23824 E
+- **Vibe**: Old times, Local classic, Artsy, Historic
+- **What it is like**: Opened in 1908, Cafe Riche is a true Cairo landmark packed with old photos on the walls and stories in every corner. You can drop in for a cold Stella beer, tea, or classic Egyptian food in a calm, old-school room. Go here when you want history with your drink rather than a loud party.
+- **Page**: https://barincairo.com/venue/cafe-riche
+
+## Zamalek (15 Bars)
+
+### 1. Pub 28 (باب 28)
+- **Type**: Historic Pub
+- **Neighborhood**: Zamalek
+- **Price**: $
+- **Address**: 28 Shagaret El Dor St., Zamalek, Cairo
+- **Hours**: 12:00 PM - 2:00 AM
+- **Map Pin**: 30.06283 N, 31.21984 E
+- **Vibe**: Old times, Cozy, Neighborhood spot, Historic
+- **What it is like**: Pub 28 has been pouring drinks in Zamalek since 1973, and it still feels like a neighborhood living room. The room is small, warm, and lined with dark wood where locals and expats trade stories over cold Stella beers and pitchers of sangria. Come early if you want a seat, because it fills up fast on weekends.
+- **Page**: https://barincairo.com/venue/pub-28
+
+### 2. The Cairo Cellar (كايرو سيلار)
+- **Type**: Historic Pub
+- **Neighborhood**: Zamalek
+- **Price**: $$
+- **Address**: Basement, The President Hotel, 22 Taha Hussein St., Zamalek, Cairo
+- **Hours**: 4:00 PM - 4:00 AM
+- **Map Pin**: 30.06763 N, 31.21958 E
+- **Vibe**: Old times, Local classic, Cozy, Neighborhood spot
+- **What it is like**: Tucked underground beneath The President Hotel, The Cairo Cellar is a classic dive-style pub where nobody cares what you are wearing. Expect cold draft beer, simple bar snacks, smoky air, and loud laughs from a loyal late-night crowd. It stays open until 4 AM, making it an easy last stop of the night.
+- **Page**: https://barincairo.com/venue/the-cairo-cellar
+
+### 3. Crimson Bar & Grill (كريمسون بار آند جريل)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Rooftop, 16 Kamal El Tawil St., Zamalek, Cairo
+- **Hours**: 8:00 AM - 1:00 AM
+- **Map Pin**: 30.07072 N, 31.22242 E
+- **Vibe**: Chill music, Date night, Dress up, Great view
+- **What it is like**: Crimson sits right on top of a riverside building with wide open views of the Nile on three sides. It is the go-to Zamalek rooftop when you want strong cocktails, good grill food, and a dressed-up crowd. Book a table ahead of time for sunset, because the best river-edge seats go quickly.
+- **Page**: https://barincairo.com/venue/crimson-bar-grill
+
+### 4. Rooftop Zamalek (روفتوب الزمالك)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Zamalek
+- **Price**: $
+- **Address**: 9th Floor, Nile Zamalek Hotel, 21 Aziz Abaza St., Zamalek, Cairo
+- **Hours**: 12:00 PM - 1:00 AM
+- **Map Pin**: 30.06276 N, 31.22359 E
+- **Vibe**: Local classic, Artsy, Neighborhood spot, Great view
+- **What it is like**: Sitting nine floors up on top of the Nile Zamalek Hotel, this laid-back rooftop skips the fancy dress code and high prices. You get cool river breezes, cold local beers, shisha, and fun lamps made from green Stella bottles. It is a great place to catch up with friends without spending a fortune.
+- **Page**: https://barincairo.com/venue/rooftop-zamalek
+
+### 5. Aperitivo (أبيريتيفو)
+- **Type**: Bistro & Wine Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: 157 26th of July St., Baehler Mansion, Zamalek, Cairo
+- **Hours**: 4:00 PM - 12:00 AM
+- **Map Pin**: 30.05948 N, 31.22411 E
+- **Vibe**: Chill music, Date night, Dress up, Cozy
+- **What it is like**: Hidden inside the famous Baehler Mansion in the old La Bodega space, Aperitivo feels like stepping into a classic European evening bar. The lighting is low, the drinks are well made, and the Italian small plates pair easily with wine or spritzes. Pick this spot for a quiet date or a smooth start to your night.
+- **Page**: https://barincairo.com/venue/aperitivo
+
+### 6. U Bistro & Bar (يو بيسترو آند بار)
+- **Type**: Bistro & Wine Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: 157 26th of July St., Baehler Mansion, Zamalek, Cairo
+- **Hours**: 12:00 PM - 2:00 AM
+- **Map Pin**: 30.05939 N, 31.22423 E
+- **Vibe**: Chill music, Date night, Dress up, Cozy
+- **What it is like**: You walk off busy 26th of July Street into an old apartment building and head upstairs to find this sleek lounge and bar. One side feels like a cozy library with quiet booths, while the bar side buzzes with friends sipping cocktails and wine. It is smart, intimate, and stays lively past midnight.
+- **Page**: https://barincairo.com/venue/u-bistro-bar
+
+### 7. Deals Restobar (ديلز)
+- **Type**: Local Pub
+- **Neighborhood**: Zamalek
+- **Price**: $$
+- **Address**: 1A El Sayed El Bakry St., Zamalek, Cairo
+- **Hours**: 2:00 PM - 3:00 AM
+- **Map Pin**: 30.05975 N, 31.22378 E
+- **Vibe**: Old times, Chill music, Cozy, Neighborhood spot
+- **What it is like**: Open since 1995 right across from Abou El Sid, Deals is an easygoing Zamalek staple where groups come to eat, drink, and unwind. The menu covers hearty comfort food alongside beers, mixed drinks, and spirits at fair prices. It has a warm, slightly retro pub feel that stays busy well into the night.
+- **Page**: https://barincairo.com/venue/deals-restobar
+
+### 8. Pier 88 Nile River (بيير 88)
+- **Type**: Lounge Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Imperial Boat, 19 Saray El Gezira St., Zamalek, Cairo
+- **Hours**: 1:00 PM - 2:00 AM
+- **Map Pin**: 30.05320 N, 31.22743 E
+- **Vibe**: Dancy, Date night, Dress up, Roomy
+- **What it is like**: Docked right on the Nile aboard the Imperial Boat, Pier 88 starts the evening as a stylish dinner spot and ramps up into a loud, energetic bar as the night goes on. On weekends the music gets louder, the crowd dresses up, and people end up dancing by their tables. Reserve ahead if you plan to go on Thursday or Friday night.
+- **Page**: https://barincairo.com/venue/pier-88-nile-river
+
+### 9. Cloud 24 (كلاود 24)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Top Deck, Le Pacha 1901 Boat, Saray El Gezira St., Zamalek, Cairo
+- **Hours**: 2:00 PM - 2:00 AM
+- **Map Pin**: 30.05183 N, 31.22778 E
+- **Vibe**: Chill music, Dress up, Roomy, Great view
+- **What it is like**: Perched on the top deck of the famous Le Pacha 1901 boat, Cloud 24 gives you an unobstructed look across the water while you sip cocktails or wine. The seating is roomy and breezy, with mellow music that keeps conversation easy. Go with a smart-casual outfit and aim for a table along the railing.
+- **Page**: https://barincairo.com/venue/cloud-24
+
+### 10. Moon Deck (مون ديك)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Top Deck, Blue Nile Boat, 9A Saray El Gezira St., Zamalek, Cairo
+- **Hours**: 12:00 PM - 4:00 AM
+- **Map Pin**: 30.04548 N, 31.22861 E
+- **Vibe**: Chill music, Dancy, Roomy, Great view
+- **What it is like**: Sitting at the very top of the Blue Nile Boat, Moon Deck is built for warm Cairo nights out over the river. Expect open skies, full bar service, shisha, and DJs keeping the energy up until the early hours. It is a fun pick when you want big Nile views and a social late-night crowd.
+- **Page**: https://barincairo.com/venue/moon-deck
+
+### 11. Gu Lounge (جو لاونج)
+- **Type**: Lounge Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Nile Maxim Boat, Saray El Gezira St., Zamalek, Cairo
+- **Hours**: 8:00 PM - 3:00 AM
+- **Map Pin**: 30.05721 N, 31.22622 E
+- **Vibe**: Live music, Dancy, Date night, Dress up
+- **What it is like**: Moored right across from the Cairo Marriott on the Nile Maxim Boat, Gu Lounge is all about late-night Cairo energy. Drinks and Asian-style bar bites come alongside loud DJ sets and live belly dance performances on busy nights. Dress sharp and book ahead if you want a good spot after 10 PM.
+- **Page**: https://barincairo.com/venue/gu-lounge
+
+### 12. Harry's Pub (هاريز باب)
+- **Type**: Local Pub
+- **Neighborhood**: Zamalek
+- **Price**: $$
+- **Address**: Cairo Marriott Hotel, 16 Saray El Gezira St., Zamalek, Cairo
+- **Hours**: 6:00 PM - 1:00 AM
+- **Map Pin**: 30.05807 N, 31.22552 E
+- **Vibe**: Old times, Live music, Cozy, Neighborhood spot
+- **What it is like**: Tucked inside the historic Cairo Marriott grounds, Harry's Pub is an easygoing British-style watering hole with dark wood and a friendly crowd. You can watch big football matches on screen, grab classic pub food, and catch live bands on busy nights. It is a reliable choice when you want a straightforward pint in a comfortable setting.
+- **Page**: https://barincairo.com/venue/harry-s-pub
+
+### 13. The Billiard Bar (ذا بيليارد بار)
+- **Type**: Cocktail Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Cairo Marriott Hotel, 16 Saray El Gezira St., Zamalek, Cairo
+- **Hours**: 6:00 PM - 2:00 AM
+- **Map Pin**: 30.05682 N, 31.22448 E
+- **Vibe**: Old times, Dress up, Cozy, Historic
+- **What it is like**: Set inside one of the original 1869 palace rooms of the Cairo Marriott, The Billiard Bar feels like a secret time capsule. High ceilings, deep red booths, and soft candlelight make it an ideal spot for slow-sipped Old Fashioneds, Negronis, or a cigar. Head here when you want quiet conversation and serious classic cocktails.
+- **Page**: https://barincairo.com/venue/the-billiard-bar
+
+### 14. Window on the Nile (ويندو أون ذا نايل)
+- **Type**: Lounge Bar
+- **Neighborhood**: Zamalek
+- **Price**: $$$
+- **Address**: Sofitel Cairo Nile El Gezirah, 3 El Thawra Council St., Zamalek, Cairo
+- **Hours**: 10:00 AM - 2:00 AM
+- **Map Pin**: 30.03873 N, 31.22462 E
+- **Vibe**: Chill music, Dress up, Cozy, Roomy
+- **What it is like**: Located at the southern tip of Gezira Island inside the Sofitel, Window on the Nile gives you big river views from soft armchairs and a breezy terrace. It serves well-made cocktails, wine, and light bites in a calm, unhurried room. This is the spot for a quiet catch-up or a polished nightcap by the water.
+- **Page**: https://barincairo.com/venue/window-on-the-nile
+
+### 15. Carmen Pub (كارمن باب)
+- **Type**: Local Pub
+- **Neighborhood**: Zamalek
+- **Price**: $
+- **Address**: Flamenco Cairo Hotel, 2 El Gezira El Wosta St., Zamalek, Cairo
+- **Hours**: 10:00 AM - 1:00 AM
+- **Map Pin**: 30.06588 N, 31.21599 E
+- **Vibe**: Old times, Local classic, Cozy, Neighborhood spot
+- **What it is like**: Tucked inside the Flamenco Hotel in northern Zamalek, Carmen Pub is a simple, welcoming bar with zero attitude. Long-time bartenders pour cold draft beer and straightforward drinks for a friendly mix of locals and hotel guests. Drop in if you want a relaxed, budget-friendly drink away from the trendy crowds.
+- **Page**: https://barincairo.com/venue/carmen-pub
+
+## Dokki (12 Bars)
+
+### 1. Cairo Jazz Club (كايرو جاز كلوب)
+- **Type**: Lounge Bar
+- **Neighborhood**: Dokki
+- **Price**: $$
+- **Address**: 197 26th of July Corridor, Agouza, Giza
+- **Hours**: 9:00 PM - 3:00 AM
+- **Map Pin**: 30.06213 N, 31.21161 E
+- **Vibe**: Live music, Dancy, Date night, Artsy
+- **What it is like**: Just across the Dokki border in Agouza, Cairo Jazz Club is one of the most famous live music bars in the city. Expect a loud, fun crowd, strong cocktails, and everything from indie bands to house DJs every night of the week. Make sure to message them ahead for a reservation because the door is strict.
+- **Page**: https://barincairo.com/venue/cairo-jazz-club
+
+### 2. Studio 70 (ستوديو ٧٠)
+- **Type**: Cocktail Bar
+- **Neighborhood**: Dokki
+- **Price**: $$$
+- **Address**: Sheraton Cairo Hotel & Casino, Galaa Square, Dokki, Giza
+- **Hours**: 4:00 PM - 12:00 AM (Thu-Fri until 4:00 AM)
+- **Map Pin**: 30.03902 N, 31.21995 E
+- **Vibe**: Old times, Chill music, Dress up, Cozy
+- **What it is like**: Tucked inside the Sheraton Cairo on Galaa Square, Studio 70 looks like a slick 1970s movie set with warm lights and comfy seats. It is a great pick when you want a well-made cocktail or glass of wine without shouting over loud music. On Thursday and Friday nights it stays open very late for a lively weekend crowd.
+- **Page**: https://barincairo.com/venue/studio-70
+
+### 3. Rawi Lounge (راوي لاونج)
+- **Type**: Lounge Bar
+- **Neighborhood**: Dokki
+- **Price**: $$$
+- **Address**: Sheraton Cairo Hotel & Casino, Galaa Square, Dokki, Giza
+- **Hours**: 8:00 PM - 2:00 AM
+- **Map Pin**: 30.03912 N, 31.21982 E
+- **Vibe**: Live music, Dancy, Dress up, Roomy
+- **What it is like**: By night, Rawi inside the Sheraton Cairo transforms from a dining room into a festive lounge with music, dancing, and live shows. You can order drinks and Egyptian bites while watching the room fill up with a dressed-up crowd. It is best on weekends or themed nights like salsa night, so call first to check what is on.
+- **Page**: https://barincairo.com/venue/rawi-lounge
+
+### 4. Solitaire Lounge & Club (سوليتير لاونج وكلوب)
+- **Type**: Live Cabaret & Bar
+- **Neighborhood**: Dokki
+- **Price**: $$$
+- **Address**: Sheraton Cairo Hotel & Casino, Galaa Square, Dokki, Giza
+- **Hours**: 11:00 PM - 3:00 AM
+- **Map Pin**: 30.03890 N, 31.21978 E
+- **Vibe**: Live music, Dancy, Date night, Dress up
+- **What it is like**: If your night is just getting started after 11 PM, Solitaire at the Sheraton Cairo is where the late party happens. Expect loud Arabic hits, DJ sets, flashing lights, and tables with bottle service. Dress smart and book a table ahead if you are going on a weekend.
+- **Page**: https://barincairo.com/venue/solitaire-lounge-club
+
+### 5. The First Bar (ذا فيرست بار)
+- **Type**: Cocktail Bar
+- **Neighborhood**: Dokki
+- **Price**: $$$
+- **Address**: 4th Floor, Four Seasons Hotel Cairo at The First Residence, 35 Giza St, Dokki, Giza
+- **Hours**: 4:00 PM - 1:00 AM
+- **Map Pin**: 30.02419 N, 31.21726 E
+- **Vibe**: Chill music, Dress up, Cozy
+- **What it is like**: Located on the fourth floor of the Four Seasons at The First Residence right on the Dokki and Giza border, this bar is calm, classy, and comfy. The bartenders make great classic cocktails and carry rare whiskies you will not find at casual spots. It is pricey, so save it for a nice date or a quiet treat.
+- **Page**: https://barincairo.com/venue/the-first-bar
+
+### 6. Nairu Lounge (نايرو لاونج)
+- **Type**: Bistro & Wine Bar
+- **Neighborhood**: Dokki
+- **Price**: $$$
+- **Address**: The First Nile Boat by Four Seasons, 35 Giza St, Dokki, Giza
+- **Hours**: 5:00 PM - 12:00 AM
+- **Map Pin**: 30.02425 N, 31.21855 E
+- **Vibe**: Chill music, Date night, Dress up, Great view
+- **What it is like**: Floating right on the Nile across from the Four Seasons First Residence, Nairu Lounge pairs fancy cocktails with great Asian small plates and sushi. Sit by the big windows or out by the water to catch the river breeze and city lights. It is upscale and lively, making it a strong pick for sunset drinks or date night.
+- **Page**: https://barincairo.com/venue/nairu-lounge
+
+### 7. 5 Door Roof (٥ دور روف)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Dokki
+- **Price**: $$
+- **Address**: 3 Abd El Azim Rashed St, off Nawal St, Agouza, Giza
+- **Hours**: 12:00 PM - 3:30 AM
+- **Map Pin**: 30.04650 N, 31.21444 E
+- **Vibe**: Chill music, Neighborhood spot, Roomy, Great view
+- **What it is like**: Sitting right on the Dokki and Agouza edge off Nawal Street, 5 Door Roof is an easygoing open-air rooftop bar that stays open past 3 AM. They serve cold beers, wine, Long Islands, margaritas, and plenty of grilled food and shisha. It is casual, roomy, and much kinder to your wallet than five-star hotel bars.
+- **Page**: https://barincairo.com/venue/5-door-roof
+
+### 8. El Tonsy Rooftop (روف فندق التونسي)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Dokki
+- **Price**: $
+- **Address**: El Tonsy Hotel, 143 El Tahrir St, Dokki, Giza
+- **Hours**: 2:00 PM - 2:00 AM
+- **Map Pin**: 30.03944 N, 31.21802 E
+- **Vibe**: Old times, Local classic, Neighborhood spot, Great view
+- **What it is like**: Take the slow old elevator to the top of El Tonsy Hotel on Tahrir Street and you will find a hidden budget rooftop looking out over the Nile and Cairo skyline. Nothing here is fancy, and that is the whole charm: grab a cheap local beer, watch the traffic and river below, and hang out with zero pressure.
+- **Page**: https://barincairo.com/venue/el-tonsy-rooftop
+
+### 9. Concord Bar (بار كونكورد)
+- **Type**: Local Pub
+- **Neighborhood**: Dokki
+- **Price**: $
+- **Address**: Concorde Hotel, 146 El Tahrir St, Dokki, Giza
+- **Hours**: 4:00 PM - 1:00 AM
+- **Map Pin**: 30.03965 N, 31.21735 E
+- **Vibe**: Old times, Local classic, Cozy, Neighborhood spot
+- **What it is like**: Hidden inside the retro three-star Concorde Hotel just off Dokki Metro, Concord Bar feels like an old neighborhood pub stuck happily in another decade. It is small, dim, and quiet, making it a simple place to sit down for an affordable beer away from the street noise. Do not expect fancy cocktails, just cold bottles and friendly staff.
+- **Page**: https://barincairo.com/venue/concord-bar
+
+### 10. King Hotel Rooftop Bar (بار روف فندق كينج)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Dokki
+- **Price**: $
+- **Address**: King Hotel Cairo, 20 Abd El-Rahim Sabry St, Dokki, Giza
+- **Hours**: 3:00 PM - 2:00 AM
+- **Map Pin**: 30.04099 N, 31.21438 E
+- **Vibe**: Local classic, Cozy, Neighborhood spot, Great view
+- **What it is like**: A short walk from Dokki Metro Station, the rooftop bar at King Hotel is a relaxed local hangout with open views across Dokki rooftops. You can order cold Egyptian beer, simple bar snacks, and shisha without paying upscale hotel prices. It is unpretentious and easy to walk into on any weeknight.
+- **Page**: https://barincairo.com/venue/king-hotel-rooftop-bar
+
+### 11. Pharaohs Rooftop Bar (بار روف فندق الفراعنة)
+- **Type**: Rooftop Bar
+- **Neighborhood**: Dokki
+- **Price**: $$
+- **Address**: Pharaohs Hotel, 12 Lotfy Hassouna St, Dokki, Giza
+- **Hours**: 4:00 PM - 1:00 AM
+- **Map Pin**: 30.04224 N, 31.21851 E
+- **Vibe**: Old times, Cozy, Neighborhood spot, Great view
+- **What it is like**: Perched atop Pharaohs Hotel on Lotfy Hassouna Street near the Nile, this terrace gives you a breezy view straight toward Zamalek and the river. It has a calm, classic Cairo hotel feel where you can sip a cold beer or cocktail alongside Egyptian food and shisha. A solid, low-stress option when you want a river-side breeze without a dress code.
+- **Page**: https://barincairo.com/venue/pharaohs-rooftop-bar
+
+### 12. Piano Bar (بيانو بار بيراميزا)
+- **Type**: Lounge Bar
+- **Neighborhood**: Dokki
+- **Price**: $$
+- **Address**: Pyramisa Suites Hotel Cairo, 60 Giza St, Dokki, Giza
+- **Hours**: 5:00 PM - 2:00 AM
+- **Map Pin**: 30.03790 N, 31.21801 E
+- **Vibe**: Old times, Chill music, Cozy, Roomy
+- **What it is like**: Inside the big Pyramisa Suites Hotel on Giza Street, Piano Bar is a reliable, old-school hotel lounge where you can drop in for a drink without any fuss. The seating is roomy, the drinks menu covers beer, wine, and standard cocktails, and the pace is relaxed. It works well for a calm catch-up with friends or a late nightcap in Dokki.
+- **Page**: https://barincairo.com/venue/piano-bar
+
+## Frequently Asked Questions
+
+### Where are the best bars in Cairo?
+The three easiest areas for a night out in central Cairo are Downtown Cairo (Wust El Balad) for classic old-school pubs and rooftop bars, Zamalek for leafy island pubs and Nile-view lounges, and Dokki/Agouza for live music clubs and hotel bars.
+
+### What is a baladi bar in Cairo?
+A baladi bar is a simple, local Egyptian pub where you sit at old wooden tables, order cold local Stella or Sakara beer with snacks like lupin beans, and enjoy an unhurried evening at budget prices ($).
+
+### Can I join a guided bar hop in Cairo?
+Yes. You can sign up or send a WhatsApp message directly from https://barincairo.com/#subscribe to plan a relaxed 4-stop bar hop in small groups of up to 6 to 8 people.
